@@ -12,6 +12,30 @@
 me: "Rao, S."
 
 journal_articles:
+  - key: sdata-2026-soil-hydrothermal
+    authors: ["Rao, S.", "Upadhya, A.", "Goswami, S.", "Shaju, A. P.", "Kandala, R.", "Upadhyaya, D.", "Gupta, V.", "Ruiz, L.", "Muddu, S."]
+    year: 2026
+    title: "High-frequency soil hydrothermal observations from a semi-arid monsoon catchment in southern India, 2016–2025"
+    journal: "Scientific Data"
+    doi: "10.1038/s41597-026-08681-3"
+    url: "https://doi.org/10.1038/s41597-026-08681-3"
+    status: "Accelerated article preview"
+    theme: "geophysics"
+    open_access: true
+    license: "CC BY 4.0"
+
+  - key: soisec-2026-sentinel1-watershed
+    authors: ["Rao, S.", "Ruiz, L.", "Murthy, S.", "Muddu, S."]
+    year: 2026
+    title: "Rainfall-controlled Sentinel-1 evidence of persistent soil-moisture proxy shifts after watershed interventions"
+    journal: "Soil Security"
+    pages: "100260"
+    doi: "10.1016/j.soisec.2026.100260"
+    url: "https://doi.org/10.1016/j.soisec.2026.100260"
+    theme: "remote-sensing"
+    open_access: true
+    license: "CC BY-NC-ND 4.0"
+
   - key: nmi-2026-learnability
     authors: ["Rao, S."]
     year: 2026

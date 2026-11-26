@@ -14,7 +14,7 @@ methods:
 - Open Dataset
 summary: A decade-long, 15-minute resolution record of soil moisture, temperature,
   and electrical conductivity from the Berambadi agricultural catchment, Karnataka
-  — covering 944 rainfall events across wet, drought, and recovery years. Under review.
+  — covering 944 rainfall events across wet, drought, and recovery years. Published in Scientific Data (2026).
 ---
 
 **Dataset:** Continuous 15-minute measurements of soil moisture, temperature, and electrical conductivity (or dielectric permittivity from 2021) at 5 cm and 50 cm depths, with an additional 15 cm depth from 2021 onwards. Co-located precipitation recorded at the same interval. Delivered as annual CSV files in Indian Standard Time.
@@ -28,4 +28,4 @@ summary: A decade-long, 15-minute resolution record of soil moisture, temperatur
 - Depth-dependent thermal and hydraulic response of the soil profile
 - One of the few long-term, sub-hourly soil hydrothermal records from the Indian monsoon belt
 
-**Submitted to:** *Scientific Data* (June 2026, under review after revision)
+**Published in:** *Scientific Data* (2026). [doi:10.1038/s41597-026-08681-3](https://doi.org/10.1038/s41597-026-08681-3)
