@@ -138,6 +138,21 @@
   em { color: var(--ink-soft); font-style: italic; }
 }
 
+// Publication stage for papers not yet in their final form
+// ("Accepted, in press", "Accelerated article preview"). Same look as .tag.
+.pub__status {
+  display: inline-block;
+  margin-left: 0.25rem;
+  padding: 0.08rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent-wash);
+  color: var(--accent);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
 .pub__links { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
 
 .pub__doi {

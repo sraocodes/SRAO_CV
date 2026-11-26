@@ -12,21 +12,27 @@ methods:
 - Sensor Fusion
 - Time-series Analysis
 summary: Fused Sentinel-1 SAR with SMAP-400m passive microwave to bridge the systematic
-  monsoon data gap in passive retrievals, producing a 129-month continuous soil moisture
-  record (2016–2026) for a 5400-ha watershed in Karnataka. Under review.
+  monsoon data gap in passive retrievals, producing a decade-long continuous soil moisture
+  record (2016–2026) for a 5400-ha watershed in Karnataka, tested at 20 further watersheds.
+  Under review.
 figure: images/satellite.png
 figure_alt: Satellite Earth observation feeding computational analysis
 ---
 
-**Problem:** Satellite passive microwave (SMAP-400m) fails on fewer than 12% of monsoon days over the Harave watershed — precisely when hydrology is most active. Cloud cover blocks the optical downscaling inputs; L-band is attenuated under dense wet canopy.
+**Problem:** The VIIRS-downscaled 400 m SMAP product (SMAP-400m) returns valid retrievals on only about 11% of monsoon days over the Harave watershed, against 63% in the dry season — precisely when hydrology is most active. Cloud cover blocks the optical downscaling inputs; this is a loss of the downscaled product, not of the native L-band observations.
 
 **Approach:** Calibrated a dry-season empirical transfer function between Sentinel-1 VV backscatter and SMAP-400m soil moisture, selected from four functional forms using the Bayesian Information Criterion and validated by leave-one-year-out cross-validation.
 
 **Key Findings:**
+- Reconstruction beats temporal interpolation once gaps exceed about two weeks, and the advantage widens in the monsoon
+- Reliable at watershed and monthly scale; it does not recover 400 m spatial pattern
+- The decade shows a rainfall-adjusted wetting trend, reported as an association rather than a measured gain in soil-water storage
 - Linear model retained for operational use (yields absolute volumetric estimates)
 - Sentinel-2 NDVI did not improve calibration — vegetation structure already embedded in SMAP-400m via VIIRS leaf area index
 - Fused record validated against independent rainfall and TDR observations in adjacent Mallaiinupura watershed without recalibration
 
 **Output:** 129-month continuous monthly soil moisture record, 2016–2026, covering 58 monsoon months where SMAP-400m was unavailable.
 
-**Submitted to:** *International Journal of Remote Sensing* (IJRS)
+**Regional transfer:** Re-calibrated locally at 20 further Karnataka watersheds; it met the calibration criterion at six, four of which kept positive held-out skill — more often in sandy and loam soils than clay.
+
+**Status:** Under review at *Journal of Hydrology: Regional Studies* (submitted November 2026). With A. P. Shaju, B. Fang, V. Lakshmi, L. Ruiz and S. Muddu.

@@ -212,8 +212,37 @@ themes:
   - id: "plasma-physics"
     label: "Plasma Physics"
 
-# Manuscripts under review. Deliberately kept OUT of the peer-reviewed lists and
-# rendered only when `show_forthcoming` is true, so nothing unverified is ever
-# presented as published. Status must be confirmed before this is switched on.
-show_forthcoming: false
-forthcoming: []
+# Accepted manuscripts not yet online. Deliberately kept OUT of the peer-reviewed
+# lists (no DOI yet) and rendered only when `show_forthcoming` is true, so nothing
+# unverified is ever presented as published. Status must be confirmed before an
+# entry is added. Once the DOI is live, move the entry into `journal_articles`.
+show_forthcoming: true
+forthcoming:
+  # Accepted after revision R2 (manuscript PLSO-D-26-04135R2), November 2026.
+  - key: pls-2026-root-distribution
+    authors: ["Rao, S."]
+    year: 2026
+    title: "Vertical variation in root-zone water stress explains when root distribution matters for simulated plant water uptake"
+    journal: "Plant and Soil"
+    status: "Accepted, in press"
+    theme: "digital-twins"
+
+# Manuscripts submitted and under peer review. Listed only under their own
+# "Under review" heading, never counted as published or accepted.
+show_under_review: true
+under_review:
+  - key: jhrs-2026-smap-gap-reconstruction
+    authors: ["Rao, S.", "Shaju, A. P.", "Fang, B.", "Lakshmi, V.", "Ruiz, L.", "Muddu, S."]
+    year: 2026
+    title: "Reconstructing monsoon soil moisture from Sentinel-1 during SMAP-400m coverage gaps: conditional skill, scale limits, and a decadal wetting trend in semi-arid India"
+    journal: "Journal of Hydrology: Regional Studies"
+    status: "Under review"
+    theme: "remote-sensing"
+
+  - key: envman-2026-treatment-rule-transfer
+    authors: ["Rao, S.", "Ranganath, P.", "Dharumarajan, S.", "Murthy, S.", "Ruiz, L.", "Muddu, S."]
+    year: 2026
+    title: "Evaluating the transferability of soil-based conservation treatment rules across watersheds in Karnataka, India"
+    journal: "Environmental Management"
+    status: "Under review"
+    theme: "scientific-ai"

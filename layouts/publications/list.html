@@ -59,6 +59,17 @@
   </section>
   {{- end }}
 
+  {{- if $p.show_under_review }}
+  <section class="pub-group" data-group>
+    <h2 class="pub-group__head">Under review</h2>
+    <ol class="pub-list pub-list--plain">
+      {{- range $p.under_review }}
+        {{ partial "components/publication.html" (dict "pub" . "me" $p.me "kind" "journal" "numbered" false) }}
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+
   <p class="empty-state" data-empty data-hidden="true">No publications match that filter.</p>
 
   <p class="muted pub-foot">
