@@ -1,37 +1,535 @@
-\documentclass[11pt, a4paper]{article}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{geometry}
-\usepackage{hyperref}
+% =====================================================================
+%  Sathyanarayan Rao, PhD — Curriculum Vitae
+%  Compile with pdfLaTeX (Overleaf default).
+%
+%  Editing notes
+%  - Experience: one \role{Title}{Organisation}{Dates} per position,
+%    followed by an optional \context{...} line and an itemize list.
+%  - Publications: add a paper by copying one \pubarticle entry into the
+%    right place in the reverse-chronological list; numbering updates
+%    automatically. Book chapters are numbered independently.
+% =====================================================================
+
+\documentclass[10pt,a4paper]{article}
+
+% ---------- Encoding & text extraction --------------------------------
+\usepackage{iftex}
+\ifPDFTeX
+  \input{glyphtounicode}        % map glyphs (ligatures etc.) to Unicode
+  \pdfgentounicode=1
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\fi
+
+% ---------- Typography ------------------------------------------------
+\usepackage[lining,scaled=1.05]{XCharter}        % body text
+\usepackage[semibold,scale=0.97]{sourcesanspro}  % headings and metadata
+\renewcommand{\familydefault}{\rmdefault}
+\usepackage[final]{microtype}
+\linespread{1.04}
+
+% ---------- Page layout -----------------------------------------------
+\usepackage[a4paper,top=14mm,bottom=15mm,left=20mm,right=20mm]{geometry}
+\usepackage{parskip}
+\setlength{\parskip}{4pt}
+\usepackage{needspace}
+\usepackage{etoolbox}
+\usepackage{lastpage}
+\usepackage{fancyhdr}
+
+% ---------- Colour (prints as dark grey) ------------------------------
+\usepackage[hyphens]{url}
+\urlstyle{same}
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{1F3A5F}   % deep slate blue
+\definecolor{muted}{HTML}{5A6270}    % secondary text
+\definecolor{hair}{HTML}{C9CED6}     % rules
+
+% ---------- Lists ------------------------------------------------------
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.05em, labelsep=0.5em, topsep=2pt,
+                  itemsep=1.8pt, parsep=0pt, partopsep=0pt,
+                  label={\color{accent}\raisebox{0.12ex}{\scriptsize\textbullet}}}
+
+% ---------- Section headings ------------------------------------------
 \usepackage{titlesec}
+% microtype letterspacing is pdfLaTeX-only; under XeTeX (e.g. Tectonic) use
+% fontspec's LetterSpace, which gives the same 0.09em tracking.
+\ifPDFTeX
+  \newcommand{\sectionstyle}[1]{\textls[90]{\MakeUppercase{#1}}}
+\else
+  \newcommand{\sectionstyle}[1]{{\addfontfeatures{LetterSpace=9}\MakeUppercase{#1}}}
+\fi
+\titleformat{\section}
+  {\sffamily\bfseries\normalsize\color{accent}}
+  {}{0pt}{\sectionstyle}
+  [{\vspace{1pt}\color{hair}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{11pt}{4pt}
+\titleformat{\subsection}
+  {\sffamily\bfseries\small\color{muted}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
 
-\geometry{left=2.5cm, top=2.5cm, right=2.5cm, bottom=2.5cm}
+% ---------- Hyperlinks & PDF metadata ---------------------------------
+\usepackage[hidelinks,pdfusetitle,unicode]{hyperref}
+\hypersetup{
+  pdftitle    = {Sathyanarayan Rao, PhD - Curriculum Vitae},
+  pdfauthor   = {Sathyanarayan Rao},
+  pdfsubject  = {Curriculum Vitae},
+  pdfkeywords = {computational science, scientific R&D, remote sensing,
+                 SAR, soil moisture, electromagnetic sensing, inverse problems,
+                 geoelectrical, finite element, digital twins, model coupling,
+                 scientific AI, AI evaluation, machine learning, HPC}
+}
 
-\titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
-\titleformat{\subsection}{\bfseries\itshape}{}{0em}{}
-\pagestyle{empty}
+% ---------- Footer ----------------------------------------------------
+\fancypagestyle{cv}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[L]{\sffamily\footnotesize\color{muted}Sathyanarayan Rao \,\textperiodcentered\, Curriculum Vitae}%
+  \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage\ / \pageref*{LastPage}}}
+\fancypagestyle{firstpage}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage\ / \pageref*{LastPage}}}
+\pagestyle{cv}
+
+% =====================================================================
+%  CONTENT MACROS
+% =====================================================================
+% \role{Title}{Organisation, place}{Dates}
+\newcommand{\role}[3]{%
+  \Needspace{5\baselineskip}%
+  \vspace{6pt}%
+  {\bfseries #1}\hfill{\sffamily\small\color{muted}#3}\par\nopagebreak
+  \vspace{-3pt}%
+  {\itshape #2}\par\nopagebreak}
+% \context{...}  one short muted line under a role
+\newcommand{\context}[1]{\vspace{-3pt}{\small\color{muted}#1}\par\nopagebreak}
+% \summary{...}  one-line scientific summary under a compact role
+\newcommand{\summary}[1]{\vspace{-1pt}#1\par}
+% \degree{Degree}{Institution}{Year}{optional detail}
+\newcommand{\degree}[4]{%
+  \Needspace{2\baselineskip}%
+  \vspace{3pt}%
+  {\bfseries #1}, {\itshape #2}\hfill{\sffamily\small\color{muted}#3}\par
+  \ifstrempty{#4}{}{\vspace{-3pt}{\small #4}\par}}
+% \area{Heading}{description}
+\newcommand{\area}[2]{\item {\bfseries #1.} #2}
+% \toolline{Heading}{tools}
+\newcommand{\toolline}[2]{\item {\bfseries #1:} #2}
+
+% ---------- Publications ----------------------------------------------
+% \me  my name, bold, inside author lists
+% \pubarticle{authors}{year}{article URL}{title}{journal}{vol(issue), pages}{DOI}
+% \pubchapter{authors}{year}{chapter URL}{chapter title}{In ... (pp. ...)}{publisher}{DOI}
+% \pubbook{authors}{year}{book URL}{book title}{publisher / edition}
+% \pubtalk{authors}{year}{URL}{title}{meeting, place}
+% Leave an argument empty ({}) when it does not apply; it is then omitted.
+\newcommand{\me}{\textbf{Rao,~S.}}
+\newcommand{\publink}[2]{\ifstrempty{#1}{#2}{\href{#1}{\color{accent}#2}}}
+\newcommand{\doilink}[1]{\ifstrempty{#1}{}{ \href{https://doi.org/#1}%
+  {\mbox{\sffamily\footnotesize\color{accent}\nolinkurl{doi:#1}}}}}
+\newcommand{\pubarticle}[7]{\item #1 (#2). \publink{#3}{#4}.
+  \textit{#5}\ifstrempty{#6}{}{, #6}.\doilink{#7}}
+\newcommand{\pubchapter}[7]{\item #1 (#2). \publink{#3}{#4}. #5.
+  #6.\doilink{#7}}
+\newcommand{\pubbook}[5]{\item #1 (#2). \publink{#3}{\textit{#4}}. #5.}
+\newcommand{\pubtalk}[5]{\item #1 (#2). \publink{#3}{#4}. #5.}
+
+% Numbered list (journal articles, book chapters): each list restarts at 1
+\newenvironment{pubnumbered}
+  {\begin{enumerate}[label={\sffamily\footnotesize\color{muted}\arabic*.},
+                     leftmargin=2.0em, labelsep=0.55em, align=right,
+                     itemsep=2.2pt, topsep=2pt, parsep=0pt]\small}
+  {\end{enumerate}}
+% Unnumbered list (books, conference presentations)
+\newenvironment{publist}
+  {\begin{itemize}[label={}, leftmargin=2.0em, labelsep=0pt,
+                   itemsep=2.2pt, topsep=2pt]\small}
+  {\end{itemize}}
 
 \begin{document}
+\thispagestyle{firstpage}
 
-\begin{center}
-    {\LARGE Dr. Sathyanarayan Rao} \\
-    \vspace{0.3cm}
-    Scientific Software Engineer, PhenoRob Project \\
-    \href{mailto:dr.srao89@gmail.com}{dr.srao89@gmail.com} | \href{tel:+491758800122}{+49 1758800122} | \href{https://www.drsrao.com}{www.drsrao.com}
-\end{center}
+% =====================================================================
+%  HEADER
+% =====================================================================
+{\sffamily\bfseries\fontsize{23}{27}\selectfont Sathyanarayan Rao, PhD\par}
+\vspace{3pt}
+{\sffamily\fontsize{11.5}{14}\selectfont\color{accent}
+Research Scientist \,|\, Scientific R\&D \,|\, Computational Modelling, Sensing \& Scientific AI\par}
+\vspace{5pt}
+{\sffamily\small\color{muted}
+Bengaluru, India \,\textperiodcentered\,
+\href{mailto:satraox@gmail.com}{satraox@gmail.com} \,\textperiodcentered\,
+\href{https://www.drsrao.com}{drsrao.com} \,\textperiodcentered\,
+\href{https://www.linkedin.com/in/sathyanarayanrao1/}{linkedin.com/in/sathyanarayanrao1}\par
+\href{https://orcid.org/0000-0002-0071-5167}{ORCID 0000-0002-0071-5167} \,\textperiodcentered\,
+\href{https://scholar.google.com/citations?user=9yc3jiIAAAAJ}{Google Scholar} \,\textperiodcentered\,
+\href{https://github.com/sraocodes}{github.com/sraocodes}\par}
 
-\section*{Summary}
-Scientific Programmer \& Software Developer with expertise in Computational Simulations, Data Analytics, \& Engineering. Kaggle Master (Top 2\%), proficient in Python, MATLAB, FORTRAN. PhD in Computational Modeling of Plant Roots.
+% =====================================================================
+\section{Profile}
+% =====================================================================
+Computational scientist with more than fifteen years of research across plasma
+physics, optoelectronics, geoelectrical sensing of plant roots, agricultural digital
+twins and microwave remote sensing of soil and water. Across these domains, the
+common thread has been physics-based computation: modelling how signals interact
+with complex systems and inferring underlying processes from observations. Current
+work spans Earth-observation research at the Indian Institute of Science, scientific
+R\&D as co-founder of Chakradhari Computational Technologies, and scientific
+evaluations that test where frontier AI systems reason soundly and where they fail.
+Research career across universities and national research centres in India, Europe
+and the United States.
 
-\section*{Skills}
+\vspace{2pt}
+{\small\raggedright\textbf{\sffamily Academic background:}
+\mbox{BE Electronics \& Communication (VTU, India)\,\textperiodcentered}
+\mbox{MS Electrical Engineering (UAH, USA)\,\textperiodcentered}
+\mbox{MS Applied Physics (Alabama A\&M, USA)\,\textperiodcentered}
+\mbox{PhD Engineering Sciences (UCLouvain, Belgium)}\par}
+
+% =====================================================================
+\section{Areas of Expertise}
+% =====================================================================
 \begin{itemize}
-    \item Advanced Computational Engineering \& Simulation Analysis
-    \item Machine Learning \& Predictive Data Analytics
-    \item Python, Fortran, C++ for Scientific Computing
-    \item Front-End Development (HTML5, CSS3)
-    \item AI/ML Development with GPT Models
+  \area{Computational modelling}{Finite-element, particle-in-cell and Maxwell--Bloch simulation.}
+  \area{Electromagnetic \& geoelectrical sensing}{Radar, microwave and ERT; forward and inverse problems.}
+  \area{Earth observation}{Soil moisture, watershed hydrology, decade-scale satellite time series.}
+  \area{Scientific AI}{Interpretable ML, frontier-model evaluation, causal and statistical inference.}
+  \area{Model coupling \& digital twins}{Coupled crop--root models, interoperable scientific codes.}
+  \area{Research software \& HPC}{Reproducible containers, parallel simulation, Python, C++, Fortran.}
 \end{itemize}
 
-% Add other sections (Education, Experience, Projects, Publications) similarly...
+% =====================================================================
+\section{Professional Experience}
+% =====================================================================
+
+\role{Research Associate}
+     {Department of Civil Engineering, Indian Institute of Science (IISc), Bengaluru}
+     {Apr 2025 -- Present}
+\context{Hydro-REWARD (World Bank--supported): hydrological monitoring and decision
+         support, Karnataka}
+\begin{itemize}
+  \item Independently develop and integrate satellite, field and computational analyses
+        within the programme, from assembling datasets and building analysis frameworks
+        through to publication.
+  \item Microwave remote sensing of soil moisture: Sentinel-1 SAR retrieval,
+        soil-texture-dependent and physically interpretable machine learning, and
+        active--passive fusion with SMAP for continuous long-term records; radar
+        calibration studies with CESBIO, France.
+  \item Evaluation of watershed interventions in semi-arid catchments, combining
+        decade-scale Sentinel-1 time series with quasi-experimental causal designs
+        (difference-in-differences) and in-situ soil-moisture profiles.
+  \item Curating multi-year, high-frequency soil hydrothermal observations from a
+        monsoon catchment into a research dataset for model validation and reuse.
+\end{itemize}
+
+\role{Co-Founder \& Director}
+     {Chakradhari Computational Technologies Private Limited, Bengaluru, India}
+     {Oct 2025 -- Present}
+\context{Deep-tech scientific R\&D company \,\textperiodcentered\,
+         \href{https://www.cctech.in}{cctech.in}}
+\begin{itemize}
+  \item Co-founded a scientific R\&D company; co-shape its scientific and technical
+        direction across electromagnetic sensing, inverse problems, Earth observation,
+        scientific AI and scientific software.
+  \item Develop research partnerships with universities and research centres, including
+        a formal MoU for joint research and funding proposals, to turn advanced scientific
+        methods into usable computational systems.
+\end{itemize}
+
+\role{Scientific AI Expert}
+     {Mercor Intelligence}
+     {May 2026 -- Present}
+\context{Remote, project-based \,\textperiodcentered\, confidential frontier-AI research programmes}
+\begin{itemize}
+  \item Design scientific benchmarks and test environments used to evaluate and
+        inform improvements to frontier AI systems across confidential research
+        programmes.
+  \item Build black-box inference problems in which a model must uncover a hidden
+        physical or mathematical mechanism through its own choice of experiments, and
+        simulation-based engineering tasks that require designs meeting several
+        interacting quantitative constraints.
+  \item Write deterministic reference implementations, edge cases and grading logic;
+        study model trajectories for shortcuts, leakage and brittle reasoning, and
+        restructure problems to stay discriminating as capabilities advance.
+\end{itemize}
+
+\role{Reviewer \& Team Lead, Scientific AI Evaluation}
+     {Turing}
+     {Jan 2026 -- Jul 2026}
+\context{Project-based \,\textperiodcentered\, confidential frontier-AI research programmes
+         \,\textperiodcentered\, task author, then reviewer and team lead}
+\begin{itemize}
+  \item Designed PhD-level problems in scientific computing, applied mathematics and
+        multimodal STEM that demand derivation, computation and tool use rather than
+        recall.
+  \item Reviewed expert-authored evaluations for scientific correctness,
+        reproducibility, difficulty and evaluation value, and decided on acceptance or
+        rework; analysed repeated model runs to separate genuine reasoning failures from
+        ambiguity, faulty ground truth or flawed benchmark design.
+  \item Team lead for about 20 domain experts on a major scientific benchmark
+        programme: led technical discussions, resolved disputed and rework cases, and
+        supported consistent quality across the group.
+\end{itemize}
+
+% TODO: confirm start/end months.
+\role{Scientific Programmer}
+     {Forschungszentrum Jülich, Germany \,\textperiodcentered\, PhenoRob Cluster of Excellence}
+     {2023 -- 2025}
+\begin{itemize}
+  \item Computational modelling of agroecosystems within the PhenoRob digital-agriculture
+        programme, linking process-based crop models with functional--structural root and
+        plant models (CPlantBox).
+  \item Designed coupling interfaces between independently developed scientific codes
+        (C/C++, Fortran, Python), with time-step synchronisation and two-way exchange of
+        state and parameters, including an architecture-driven root water uptake term for
+        the AgroC crop model.
+  \item Released public containerised environments for CPlantBox and DuMuX-ROSI, making
+        coupled soil--root simulations reproducible on workstations and HPC clusters.
+\end{itemize}
+
+\role{Research Associate}
+     {Indian Institute of Science (IISc), Bengaluru}
+     {Sep 2022 -- Aug 2023}
+% TODO: confirm scope, then uncomment (or replace) the line below.
+% \summary{Machine-learning retrieval of soil moisture from satellite radar backscatter.}
+
+\role{Independent Research \& Development}
+     {India}
+     {2020 -- 2022}
+\context{Computational and machine-learning work in time-series modelling, signal
+         analysis and applied data problems}
+
+\role{Doctoral Researcher, F.R.S.-FNRS eRoot Project}
+     {UCLouvain, Belgium}
+     {2016 -- 2020}
+\begin{itemize}
+  \item Developed coupled hydro-geophysical models of the soil--root system, using
+        large-scale finite-element simulation on HPC (Jülich Supercomputing Centre) to
+        predict electrical signatures of root architecture, anisotropy and root water uptake.
+  \item Linked simulations to field and laboratory ERT and TDR measurements of plant
+        response to drought; used machine learning to classify root systems from
+        geophysical data.
+  \item Visiting researcher, University of Bonn (2018), with Prof.\ Andreas Kemna, on
+        geoelectrical imaging of roots.
+\end{itemize}
+
+\role{Research Assistant}
+     {Paderborn University, Germany \,\textperiodcentered\, group of Prof.\ Torsten Meier}
+     {Aug 2015 -- Mar 2016}
+\summary{Computational optoelectronics: Fortran solvers for the Maxwell--Bloch equations of
+  light--matter interaction in excitonic two-level systems (DFG-funded optical signal
+  processing research).}
+
+\role{Graduate Research Assistant, MS Research}
+     {Alabama A\&M University, USA}
+     {2013 -- 2014}
+\summary{Experimental applied physics: laser-induced photodegradation of dye molecules and
+  photo-patterning of biosensing molecules on polymer thin films, characterised by
+  atomic force microscopy.}
+
+\role{Graduate Research Assistant}
+     {University of Alabama in Huntsville, USA}
+     {2010 -- 2013}
+\summary{Computational plasma physics (NSF-funded): extended a particle-in-cell code from 2D
+  electrostatic to 3D electromagnetic, parallelised with MPI/OpenMP, for helicon plasma
+  and magnetic-nozzle studies; three papers in \textit{Physics of Plasmas}.}
+
+% =====================================================================
+\Needspace{6\baselineskip}
+\section{Publications}
+% =====================================================================
+% Reverse chronological; within a year, most recent first.
+\subsection*{Journal articles}
+\begin{pubnumbered}
+  \pubarticle{\me, Shaju,~A.~P., Fang,~B., Lakshmi,~V., Ruiz,~L., \& Muddu,~S.}{2026}{}
+    {Reconstructing monsoon soil moisture from Sentinel-1 during SMAP-400m coverage
+     gaps: conditional skill, scale limits, and a decadal wetting trend in semi-arid
+     India}
+    {Journal of Hydrology: Regional Studies}{In review}{}
+
+  \pubarticle{\me, Ranganath,~P., Dharumarajan,~S., Murthy,~S., Ruiz,~L., \&
+              Muddu,~S.}{2026}{}
+    {Evaluating the transferability of soil-based conservation treatment rules across
+     watersheds in Karnataka, India}
+    {Environmental Management}{In review}{}
+
+  % TODO: URL, volume, pages and DOI once online (manuscript PLSO-D-26-04135R2).
+  \pubarticle{\me}{2026}{}
+    {Vertical variation in root-zone water stress explains when root distribution
+     matters for simulated plant water uptake}
+    {Plant and Soil}{Accepted}{}
+
+  % TODO: volume and article number once the Version of Record replaces the
+  % accelerated article preview.
+  \pubarticle{\me, Upadhya,~A., Goswami,~S., Shaju,~A.~P., Kandala,~R., Upadhyaya,~D.,
+              Gupta,~V., Ruiz,~L., \& Muddu,~S.}{2026}
+    {https://www.nature.com/articles/s41597-026-08681-3}
+    {High-frequency soil hydrothermal observations from a semi-arid monsoon catchment
+     in southern India, 2016--2025}
+    {Scientific Data}{}{10.1038/s41597-026-08681-3}
+
+  \pubarticle{\me, Ruiz,~L., Murthy,~S., \& Muddu,~S.}{2026}
+    {https://www.sciencedirect.com/science/article/pii/S2667006226000377}
+    {Rainfall-controlled Sentinel-1 evidence of persistent soil-moisture proxy shifts
+     after watershed interventions}
+    {Soil Security}{100260}{10.1016/j.soisec.2026.100260}
+
+  % TODO: volume, issue, article number and DOI once shown on the article page.
+  \pubarticle{\me}{2026}
+    {https://journals.uio.no/NMI/article/view/13381}
+    {Temporal variability predicts learnability in repeated-entity spatiotemporal sensing}
+    {Nordic Machine Intelligence}{}{}
+
+  \pubarticle{\me, Gupta,~V., Murugesan,~S., Zribi,~M., \& Muddu,~S.}{2026}
+    {https://www.tandfonline.com/doi/full/10.1080/2150704X.2026.2647288}
+    {An information proxy framework that explains why soil-specific radar calibration
+     succeeds in sandy textures but fails in clay}
+    {Remote Sensing Letters}{17(4), 416--428}{10.1080/2150704X.2026.2647288}
+
+  \pubarticle{\me, Ahmadi,~S.~H., Leitner,~D., Vianna,~M., Bauer,~F.~M., Seidel,~S.~J.,
+              \& Schnepf,~A.}{2026}
+    {https://academic.oup.com/insilicoplants/article/8/1/diag002/8465443}
+    {Integrated Modeling Approaches for Agricultural Digital twins: the role of Process
+     Based Models, Agent Based Models, Machine Learning, and Model Coupling}
+    {in silico Plants}{8(1), diag002}{10.1093/insilicoplants/diag002}
+
+  \pubarticle{Ehosioke,~S., Nguyen,~F., \me, Kremer,~T., Placencia-Gomez,~E.,
+              Huisman,~J.~A., Kemna,~A., Javaux,~M., \& Garré,~S.}{2020}
+    {https://acsess.onlinelibrary.wiley.com/doi/10.1002/vzj2.20082}
+    {Sensing the electrical properties of roots: A review}
+    {Vadose Zone Journal}{19(1), e20082}{10.1002/vzj2.20082}
+
+  \pubarticle{\me, Lesparre,~N., Flores-Orozco,~A., Wagner,~F., Kemna,~A., \&
+              Javaux,~M.}{2020}
+    {https://link.springer.com/article/10.1007/s11104-020-04653-7}
+    {Imaging plant responses to water deficit using electrical resistivity tomography}
+    {Plant and Soil}{454(1), 261--281}{10.1007/s11104-020-04653-7}
+
+  \pubarticle{\me, Meunier,~F., Ehosioke,~S., Lesparre,~N., Kemna,~A., Nguyen,~F.,
+              Garré,~S., \& Javaux,~M.}{2019}
+    {https://acsess.onlinelibrary.wiley.com/doi/10.2136/vzj2019.04.0037}
+    {Impact of Maize Roots on Soil--Root Electrical Conductivity: A Simulation Study}
+    {Vadose Zone Journal}{18(1), 190037}{10.2136/vzj2019.04.0037}
+
+  \pubarticle{Singh,~N., \me, \& Ranganath,~P.}{2013}
+    {https://pubs.aip.org/aip/pop/article/20/3/032111/378892}
+    {Waves generated in the plasma plume of helicon magnetic nozzle}
+    {Physics of Plasmas}{20(3), 032111}{10.1063/1.4795734}
+
+  % TODO: DOI.
+  \pubarticle{Singh,~N., \& \me}{2012}
+    {https://pubs.aip.org/aip/pop/article/19/12/122303/282602}
+    {Plasma turbulence driven by transversely large-scale standing shear Alfvén waves}
+    {Physics of Plasmas}{19(12), 122303}{}
+
+  \pubarticle{\me, \& Singh,~N.}{2012}
+    {https://doi.org/10.1063/1.4754598}
+    {Numerical simulation of current-free double layers created in a helicon plasma device}
+    {Physics of Plasmas}{19(9), 093507}{10.1063/1.4754598}
+\end{pubnumbered}
+
+\subsection*{Peer-reviewed book chapters}
+\begin{pubnumbered}
+  \pubchapter{\me, \& Ranganath,~P.}{2025}
+    {https://link.springer.com/chapter/10.1007/978-3-031-75968-0_19}
+    {Climate-Resilient Agriculture: Leveraging Language Models for Mitigation and
+     Adaptation}
+    {In R.~K. Srivastava \& A. Chakraborty (Eds.), \textit{Mitigation and Adaptation
+     Strategies Against Climate Change in Natural Systems} (pp.~357--382)}
+    {Springer, Cham}{10.1007/978-3-031-75968-0_19}
+\end{pubnumbered}
+
+\subsection*{Selected conference presentations}
+\begin{publist}
+  % TODO: complete author list (replace "et al.").
+  \pubtalk{\me, et al.}{2023}{}
+    {Random forest for soil moisture retrieval using satellite backscatter}
+    {Poster, Soil Moisture Workshop, IIT Bombay, India}
+
+  % TODO: complete author list (replace "et al.").
+  \pubtalk{\me, et al.}{2019}{}
+    {Investigation of electrical anisotropy as a root phenotyping parameter: numerical
+     study with root water uptake}
+    {EGU General Assembly, Vienna, Austria. \textit{Geophysical Research Abstracts}, 21}
+
+  \pubtalk{\me, Meunier,~F., Ehosioke,~S., Lesparre,~N., Nguyen,~F., Kemna,~A.,
+           Garré,~S., \& Javaux,~M.}{2017}{}
+    {A forward model for electrical conduction in soil--root continuum: a virtual
+     rhizotron study}
+    {4th International Workshop on Geoelectrical Monitoring (GELMON), Vienna, Austria}
+
+  \pubtalk{\me, Ehosioke,~S., Lesparre,~N., Nguyen,~F., \& Javaux,~M.}{2017}
+    {https://meetingorganizer.copernicus.org/EGU2017/EGU2017-4405.pdf}
+    {Characterizing root system characteristics with Electrical resistivity Tomography:
+     a virtual rhizotron simulation}
+    {EGU General Assembly, Vienna, Austria. \textit{Geophysical Research Abstracts}, 19,
+     EGU2017-4405}
+\end{publist}
+
+\subsection*{Books and independent writing}
+\begin{publist}
+  % TODO: add the Kindle/Amazon link.
+  \pubbook{\me}{2026}{}
+    {Three Days at Manikarnika: A Scientist Journey through Death and Life}
+    {Kindle edition}
+  \pubbook{\me}{2026}
+    {https://store.pothi.com/book/dr-sathyanarayan-rao-how-not-die-indian-traffic/}
+    {How Not to Die in Indian Traffic: A Scientist's Survival Guide to Bengaluru Roads}
+    {Pothi.com. ISBN 979-8903302376}
+  \pubbook{\me}{2025}
+    {https://www.amazon.in/dp/B0FP5JS1KL}
+    {Digital Twins: From Apollo Missions to Smart Farming}
+    {Notion Press. ISBN 979-8900231457}
+\end{publist}
+
+% =====================================================================
+\section{Education}
+% =====================================================================
+\degree{PhD, Engineering Sciences}{UCLouvain, Belgium}{2020}
+  {Thesis: \textit{Investigation of signatures of plant roots from non-invasive
+   geo-electrical measurements}. Funded by the F.R.S.-FNRS eRoot project (T.1088.15).}
+\degree{MS, Applied Physics}{Alabama A\&M University, USA}{2014}{}
+\degree{MS, Electrical Engineering}{University of Alabama in Huntsville, USA}{2012}{}
+\degree{BE, Electronics \& Communication Engineering}{Visvesvaraya Technological University, India}{2010}{}
+
+% =====================================================================
+\Needspace{9\baselineskip}
+\section{Methods \& Tools}
+% =====================================================================
+\begin{itemize}
+  \toolline{Scientific computing}{Python (NumPy, SciPy, pandas), C++, Fortran, MATLAB;
+        finite-element and finite-difference methods; Gmsh; CPlantBox/CRootBox,
+        DuMuX-ROSI, AgroC}
+  \toolline{Earth observation \& sensing}{Sentinel-1 SAR, SMAP, Google Earth Engine,
+        GDAL; ERT, TDR}
+  \toolline{Machine learning \& statistics}{scikit-learn, PyTorch, TensorFlow; random
+        forests, recurrent networks; difference-in-differences, BACI, event studies}
+  \toolline{Research software \& HPC}{Docker, Linux, MPI/OpenMP, HPC batch systems}
+  \toolline{Agentic AI \& scientific workflows}{CLI-driven, tool-using agent workflows
+        (Claude Code, Codex) for scientific computing, benchmark construction, data
+        curation and evaluation; Git/GitHub, containerised and cloud execution,
+        reproducible evaluation pipelines}
+\end{itemize}
+
+% =====================================================================
+\Needspace{4\baselineskip}
+\section{Professional Contributions \& Service}
+% =====================================================================
+\begin{itemize}
+  \item \textbf{Invited talks:} Sentinel-1 SAR and GPR for subsurface assessment, KCIRI,
+        Coimbatore (Mar 2026); a computational scientist's view of quantum computing,
+        Kumaraguru College of Technology (Oct 2025).
+  \item \textbf{Peer review:} \textit{Nordic Machine Intelligence}, \textit{in silico
+        Plants}, \textit{PeerJ Computer Science}, \textit{Plant and Soil}, \textit{Vadose
+        Zone Journal}, \textit{Agricultural Research}, \textit{Frontiers in Plant Science}.
+  \item \textbf{Young Hydrologic Society:} Blog Committee member (Apr 2025--present),
+        writing on computational hydrology, environmental modelling and digital twins.
+  \item \textbf{Science communication:} creator of
+        \href{https://www.youtube.com/@ComputeStories}{Compute Stories} (YouTube,
+        2024--present), explaining computational modelling and scientific ideas.
+  \item \textbf{Teaching:} Graduate teaching assistant for Physics 101 and 102, Alabama A\&M
+        University (2013--2014).
+\end{itemize}
 
 \end{document}

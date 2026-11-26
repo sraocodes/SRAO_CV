@@ -13,7 +13,7 @@ enableRobotsTXT = true
   location = "India, Earth"
   orcid = "0000-0002-0071-5167"
   image = "images/sathya.jpg"
-  cv = "files/CV_Academics.pdf"
+  cv = "files/CV.pdf"
 
   # Anchors for year spans, so the copy never goes stale. Rendered via the
   # `years` shortcode / partial rather than written as a literal.

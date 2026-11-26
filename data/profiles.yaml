@@ -69,7 +69,7 @@ profiles:
 # Documents linked from the CV page rather than the profile grid.
 documents:
   - label: "Curriculum Vitae (PDF)"
-    url: "files/CV_Academics.pdf"
+    url: "files/CV.pdf"
   - label: "PhD thesis"
     url: "files/my_thesis.pdf"
   - label: "MS thesis"

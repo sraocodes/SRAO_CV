@@ -1,5 +1,5 @@
 # Current roles and career chronology.
-# Transcribed from static/files/CV_Academics.pdf, which is the authoritative
+# Transcribed from static/files/CV.pdf, which is the authoritative
 # source for dates and titles. Nothing here is inferred.
 
 current:
@@ -30,7 +30,7 @@ current:
       Earth observation and scientific software.
 
   - key: ai-eval
-    # title/org match CV_Academics.pdf and are what the CV and About pages show.
+    # title/org match CV.pdf and are what the CV and About pages show.
     # home_title/home_org are a homepage-only override: the front page should
     # name the role rather than a single client.
     title: "Scientific AI Expert"

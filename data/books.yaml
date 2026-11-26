@@ -8,7 +8,7 @@
 #
 # Adding a book is one YAML block. Nothing else changes.
 #
-# Metadata from static/files/CV_Academics.pdf; purchase links from the previous
+# Metadata from static/files/CV.pdf; purchase links from the previous
 # projects page. `cover` is an asset-relative path under assets/images/books/,
 # processed by Hugo into responsive WebP at build time. Covers are the author's
 # own artwork, supplied directly — no retailer imagery is copied into the repo.
