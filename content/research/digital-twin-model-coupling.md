@@ -29,4 +29,5 @@ figure_alt: 'Digital Agricultural Avatar: a plant and its coupled model represen
 **Scientific Communication:**
 - Led monthly project coordination
 - Authored review paper on model coupling & digital twins (*in silico Plants* 8(1), diag002, 2026)
+- Single-author paper on when the assumed root distribution changes simulated water uptake in AgroC (*Plant and Soil*, accepted 2026)
 - Contributed book chapters on LLMs and UAVs in agriculture

@@ -50,7 +50,7 @@
 
   {{- if $p.show_forthcoming }}
   <section class="pub-group" data-group>
-    <h2 class="pub-group__head">Forthcoming</h2>
+    <h2 class="pub-group__head">Accepted</h2>
     <ol class="pub-list pub-list--plain">
       {{- range $p.forthcoming }}
         {{ partial "components/publication.html" (dict "pub" . "me" $p.me "kind" "journal" "numbered" false) }}
@@ -61,7 +61,7 @@
 
   {{- if $p.show_under_review }}
   <section class="pub-group" data-group>
-    <h2 class="pub-group__head">Under review</h2>
+    <h2 class="pub-group__head">In review</h2>
     <ol class="pub-list pub-list--plain">
       {{- range $p.under_review }}
         {{ partial "components/publication.html" (dict "pub" . "me" $p.me "kind" "journal" "numbered" false) }}

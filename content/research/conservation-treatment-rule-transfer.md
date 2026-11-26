@@ -13,7 +13,7 @@ methods:
 - Spatial Cross-validation
 summary: Tested whether a simple soil-texture rule can draft the parcel-level conservation
   treatments in watershed project reports, and whether it carries from one watershed to
-  the next, across three Karnataka watersheds. Under review.
+  the next, across three Karnataka watersheds. In review.
 ---
 
 **Context:** In India's watershed programs, every parcel gets a soil-and-water conservation treatment in a detailed project report (DPR), usually some kind of bund or trench. These reports are drafted largely by hand, which delays investment.
@@ -26,4 +26,4 @@ summary: Tested whether a simple soil-texture rule can draft the parcel-level co
 - The learned classifiers did no better than the rule, either on transfer or after local re-calibration
 - Erosion and slope classes already in the land-resource inventory picked out the two minority treatments well enough to rank parcels for field review
 
-**Status:** Under review at *Environmental Management* (Springer). With P. Ranganath, S. Dharumarajan, S. Murthy, L. Ruiz and S. Muddu.
+**Status:** In review at *Environmental Management* (Springer). With P. Ranganath, S. Dharumarajan, S. Murthy, L. Ruiz and S. Muddu.

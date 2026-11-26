@@ -14,7 +14,7 @@ methods:
 summary: Fused Sentinel-1 SAR with SMAP-400m passive microwave to bridge the systematic
   monsoon data gap in passive retrievals, producing a decade-long continuous soil moisture
   record (2016–2026) for a 5400-ha watershed in Karnataka, tested at 20 further watersheds.
-  Under review.
+  In review.
 figure: images/satellite.png
 figure_alt: Satellite Earth observation feeding computational analysis
 ---
@@ -35,4 +35,4 @@ figure_alt: Satellite Earth observation feeding computational analysis
 
 **Regional transfer:** Re-calibrated locally at 20 further Karnataka watersheds; it met the calibration criterion at six, four of which kept positive held-out skill — more often in sandy and loam soils than clay.
 
-**Status:** Under review at *Journal of Hydrology: Regional Studies* (submitted November 2026). With A. P. Shaju, B. Fang, V. Lakshmi, L. Ruiz and S. Muddu.
+**Status:** In review at *Journal of Hydrology: Regional Studies* (submitted November 2026). With A. P. Shaju, B. Fang, V. Lakshmi, L. Ruiz and S. Muddu.

@@ -224,11 +224,11 @@ forthcoming:
     year: 2026
     title: "Vertical variation in root-zone water stress explains when root distribution matters for simulated plant water uptake"
     journal: "Plant and Soil"
-    status: "Accepted, in press"
+    status: "Accepted"
     theme: "digital-twins"
 
 # Manuscripts submitted and under peer review. Listed only under their own
-# "Under review" heading, never counted as published or accepted.
+# "In review" heading, never counted as published or accepted.
 show_under_review: true
 under_review:
   - key: jhrs-2026-smap-gap-reconstruction
@@ -236,7 +236,7 @@ under_review:
     year: 2026
     title: "Reconstructing monsoon soil moisture from Sentinel-1 during SMAP-400m coverage gaps: conditional skill, scale limits, and a decadal wetting trend in semi-arid India"
     journal: "Journal of Hydrology: Regional Studies"
-    status: "Under review"
+    status: "In review"
     theme: "remote-sensing"
 
   - key: envman-2026-treatment-rule-transfer
@@ -244,5 +244,5 @@ under_review:
     year: 2026
     title: "Evaluating the transferability of soil-based conservation treatment rules across watersheds in Karnataka, India"
     journal: "Environmental Management"
-    status: "Under review"
+    status: "In review"
     theme: "scientific-ai"
