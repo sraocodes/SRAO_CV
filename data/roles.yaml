@@ -17,17 +17,16 @@ current:
       semi-arid Karnataka — satellite retrieval, field measurement and causal
       evaluation of watershed interventions.
 
-  - key: chakradhari
-    title: "Co-Founder & Director"
-    org: "Chakradhari Computational Technologies Pvt. Ltd., Bengaluru"
-    unit: "Deep-tech scientific R&D"
-    url: "https://cctech.in"
-    start: "2025-10"
+  - key: consulting
+    title: "Independent Research Consultant"
+    org: "Independent · Bengaluru, India"
+    unit: "Scientific R&D consulting"
+    start: "2025"
     end: ""
     summary: >-
-      An independent R&D effort I co-founded. We take hard scientific problems and
-      see what computation can do with them — currently sensing, inverse problems,
-      Earth observation and scientific software.
+      Scientific R&D consulting: taking hard problems in sensing, inverse problems,
+      Earth observation and scientific software, and seeing what computation can do
+      with them.
 
   - key: ai-eval
     # title/org match CV.pdf and are what the CV and About pages show.

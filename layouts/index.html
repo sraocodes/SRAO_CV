@@ -46,7 +46,7 @@
         {{/* home_title / home_org are homepage-only overrides; the CV and About
              pages use the CV's own wording from title / org. */}}
         <article class="now-card">
-          <p class="now-card__when">{{ dateFormat "Jan 2006" (printf "%s-01" (or .home_start .start)) }} &rarr;</p>
+          <p class="now-card__when">{{ with (or .home_start .start) }}{{ if eq (len .) 4 }}{{ . }}{{ else }}{{ dateFormat "Jan 2006" (printf "%s-01" .) }}{{ end }}{{ end }} &rarr;</p>
           <h3>{{ or .home_title .title }}</h3>
           <p class="now-card__org">
             {{- with .url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}{{ or .home_org .org }}{{ with .url }}</a>{{ end -}}

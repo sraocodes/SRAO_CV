@@ -8,8 +8,8 @@
       Computational scientist, {{ partial "years.html" (dict "Site" .Site "kind" "research") }} years of research across plasma physics,
       optoelectronics, geoelectrical sensing, crop modelling and microwave remote
       sensing, in India, Europe and the United States. Currently a research associate
-      at IISc, co-founder of Chakradhari Computational Technologies, and working on
-      scientific AI evaluation.
+      at IISc, an independent research consultant, and working on scientific AI
+      evaluation.
     </p>
     <div class="btn-row">
       <a class="btn btn--primary" href="{{ .Site.Params.cv | relURL }}">Download CV (PDF)</a>
@@ -25,7 +25,7 @@
     <ul class="cv-roles">
       {{- range $r.current }}
         <li>
-          <span class="cv-roles__when">{{ dateFormat "Jan 2006" (printf "%s-01" .start) }} &rarr;</span>
+          <span class="cv-roles__when">{{ if eq (len .start) 4 }}{{ .start }}{{ else }}{{ dateFormat "Jan 2006" (printf "%s-01" .start) }}{{ end }} &rarr;</span>
           <div><b>{{ .title }}</b><br><span class="muted">{{ .org }}</span></div>
         </li>
       {{- end }}
