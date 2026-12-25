@@ -10,6 +10,34 @@
 </article>
 
 <div class="wrap" data-viewswitch>
+
+  {{/* --- Which way of working goes into which area, counted from the projects --- */}}
+  <section class="methods" aria-labelledby="methods-head">
+    <div class="methods__intro">
+      <h2 id="methods-head">What goes into it</h2>
+      <p>{{ len $all }} projects. A bigger circle means more of them in that area use that way of working. Most use more than one.</p>
+    </div>
+    <div class="methods__scroll" role="region" aria-labelledby="methods-head" tabindex="0">
+    <table class="methods__map">
+      <thead>
+        <tr><td></td>{{ range $themes }}<th scope="col"><a href="#{{ .id }}">{{ .label }}</a></th>{{ end }}</tr>
+      </thead>
+      <tbody>
+        {{- range $ap := .Site.Data.themes.approaches }}
+        <tr>
+          <th scope="row">{{ $ap.label }}<span>{{ $ap.note }}</span></th>
+          {{- range $t := $themes }}
+          {{- $n := 0 }}
+          {{- range where $all "Params.theme" $t.id }}{{ if in .Params.approach $ap.id }}{{ $n = add $n 1 }}{{ end }}{{ end }}
+          <td>{{ if $n }}<span class="methods__dot" style="--n: {{ $n }}">{{ $n }}</span>{{ else }}<span class="visually-hidden">0</span>{{ end }}</td>
+          {{- end }}
+        </tr>
+        {{- end }}
+      </tbody>
+    </table>
+    </div>
+  </section>
+
   <div class="viewswitch">
     <button class="filter" data-view-btn="themes" aria-pressed="true">By question</button>
     <button class="filter" data-view-btn="time" aria-pressed="false">By time</button>
@@ -17,30 +45,35 @@
 
   {{/* --- By question --- */}}
   <div data-view-panel="themes" data-hidden="false">
-    {{- range $themes }}
-      {{- $t := . }}
+    {{- range $t := $themes }}
       {{- $in := sort (where $all "Params.theme" $t.id) "Params.weight" }}
-      <section class="theme-block" id="{{ $t.id }}">
-        <header class="theme-block__head">
-          <h2>{{ $t.question }}</h2>
-          <p class="theme-block__label">{{ $t.label }}</p>
-          <p class="theme-block__blurb">{{ $t.blurb }}</p>
-        </header>
-        <div class="proj-list">
-          {{- range $in }}
-            <article class="proj">
-              <div class="proj__when">{{ .Params.period }}</div>
-              <div class="proj__body">
-                <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-                <p class="proj__meta">
-                  {{ .Params.institution }}{{ with .Params.role }} · {{ . }}{{ end }}
-                  {{- if .Params.software }} · <span class="tag tag--soft">Research software</span>{{ end }}
-                </p>
-                <p class="proj__summary">{{ .Params.summary }}</p>
-              </div>
-            </article>
-          {{- end }}
+      <section class="line" id="{{ $t.id }}">
+        <div class="line__top">
+          <header class="line__head">
+            <p class="theme-block__label">{{ $t.label }}</p>
+            <h2>{{ $t.question }}</h2>
+            <p class="line__blurb">{{ $t.blurb }}</p>
+            {{ partial "area-figure.html" (dict "id" $t.figure) }}
+          </header>
+          {{ partial "result-figure.html" (dict "r" $t.result "pubs" $.Site.Data.publications) }}
         </div>
+
+        <ol class="steps" aria-label="How I work it out">
+          {{- range $t.steps }}
+          <li><b>{{ .do }}</b><span>{{ .with }}</span></li>
+          {{- end }}
+        </ol>
+
+        <h3 class="stage__head">Projects</h3>
+        <ul class="projects">
+          {{- range $in }}
+          <li>
+            <h4><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
+            <p class="proj__meta">{{ .Params.period }} · {{ .Params.institution }}{{ if .Params.software }} · Research software{{ end }}</p>
+            <p class="proj__summary">{{ .Params.summary }}</p>
+          </li>
+          {{- end }}
+        </ul>
       </section>
     {{- end }}
   </div>

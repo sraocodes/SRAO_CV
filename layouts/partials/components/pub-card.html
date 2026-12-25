@@ -1,0 +1,21 @@
+{{/* One paper as a question, an answer and its source.
+     Context: dict "pub" <entry> "me" <author string> "groups" <list> */}}
+{{- $p := .pub -}}
+{{- $role := partial "pub-role.html" (dict "pub" $p "me" .me) -}}
+{{- $group := index (where .groups "id" $p.group) 0 -}}
+<li class="qa" id="{{ $p.key }}" data-item data-hidden="false"
+    data-theme-key="{{ $p.theme }}" data-group-key="{{ $p.group }}"
+    data-role-key="{{ $role.key }}{{ if eq $role.key "sole" }} first{{ end }}">
+  <h4 class="qa__q">{{ $p.question }}</h4>
+  {{- with $p.answer }}<p class="qa__a">{{ . }}</p>{{ end }}
+  <p class="qa__title">{{ with $p.url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $p.title }}</a>{{ else }}{{ $p.title }}{{ end }}</p>
+  <p class="qa__meta">
+    {{- with $role.key }}<span class="qa__role"><span class="mark mark--{{ . }}" aria-hidden="true"></span>{{ $role.label }}</span>{{ end -}}
+    {{- with or $p.journal $p.book }}<span><em>{{ . }}</em>{{ if $p.book }}, book chapter{{ end }}{{ with $p.year }}, {{ . }}{{ end }}</span>{{ end -}}
+    <span>{{ $group.label }}</span>
+    {{- with $p.citations }}<span>{{ . }} citations</span>{{ end -}}
+    {{- with $p.status }}<span class="pub__status">{{ . }}</span>{{ end -}}
+    {{- if $p.open_access }}<span class="tag tag--oa">Open access</span>{{ end -}}
+    {{- with $p.data }}<a href="https://doi.org/{{ .doi }}" target="_blank" rel="noopener">{{ .kind }}</a>{{ end -}}
+  </p>
+</li>

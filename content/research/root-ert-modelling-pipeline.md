@@ -15,6 +15,9 @@ summary: 'Modular, reproducible framework for root-soil electrical modeling: fro
   root architecture generation (C-Rootbox) through water uptake (R-SWMS) to 3D FEM
   electrical simulation (PyGIMLi/Gmsh).'
 software: true
+drawing: geophysics
+approach: [simulate, build]
+papers: [vzj-2019-maize-roots]
 ---
 
 **Objective:** Create reproducible, modular framework for root-soil electrical modeling.

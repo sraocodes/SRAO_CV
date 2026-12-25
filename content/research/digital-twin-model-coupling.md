@@ -16,6 +16,8 @@ summary: Coupled 1D crop models (C/C++) with 3D functional-structural plant mode
   simulation.
 figure: images/DAA.png
 figure_alt: 'Digital Agricultural Avatar: a plant and its coupled model representation'
+approach: [simulate, build]
+papers: [isp-2026-digital-twins, springer-2025-climate-resilient, aap-2027-uav-precision-farming]
 ---
 
 **Implementation:** Coupled 1D crop models (C/C++) with 3D Functional-Structural Plant Models (Fortran/CPlantBox), enabling realistic simulation of soil-plant-atmosphere dynamics.

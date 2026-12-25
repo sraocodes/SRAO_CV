@@ -13,6 +13,10 @@ me: "Rao, S."
 
 journal_articles:
   - key: sdata-2026-soil-hydrothermal
+    data: { doi: "10.5281/zenodo.18409639", kind: "Dataset", title: "A decade of soil moisture and temperature at Berambadi, every 15 minutes", year: 2026 }
+    group: "sekhar"
+    question: "What happens inside monsoon farmland soil, every 15 minutes, for ten years?"
+    answer: "We measured it. Soil moisture, temperature and rainfall from one farm field in southern India, 2016–2025, are now open data that anyone can use."
     authors: ["Rao, S.", "Upadhya, A.", "Goswami, S.", "Shaju, A. P.", "Kandala, R.", "Upadhyaya, D.", "Gupta, V.", "Ruiz, L.", "Muddu, S."]
     year: 2026
     title: "High-frequency soil hydrothermal observations from a semi-arid monsoon catchment in southern India, 2016–2025"
@@ -25,6 +29,9 @@ journal_articles:
     license: "CC BY 4.0"
 
   - key: soisec-2026-sentinel1-watershed
+    group: "sekhar"
+    question: "Do bunds and trenches still help the soil hold water years after they are built?"
+    answer: "The satellite radar signal used as a stand-in for soil wetness was 17–22% higher under comparable rainfall, with no sign of decline 3–4 years on."
     authors: ["Rao, S.", "Ruiz, L.", "Murthy, S.", "Muddu, S."]
     year: 2026
     title: "Rainfall-controlled Sentinel-1 evidence of persistent soil-moisture proxy shifts after watershed interventions"
@@ -37,6 +44,10 @@ journal_articles:
     license: "CC BY-NC-ND 4.0"
 
   - key: nmi-2026-learnability
+    data: { doi: "10.5281/zenodo.22089704", kind: "Data and code", title: "Radar and soil moisture measurements from 68 plots", year: 2026 }
+    group: "independent"
+    question: "When a model predicts soil moisture well, has it learned how soil changes, or just memorised the fields?"
+    answer: "It can be memorising. Weather data seemed to improve predictions for unseen fields, but the gain disappeared on unseen dates."
     authors: ["Rao, S."]
     year: 2026
     title: "Temporal variability predicts learnability in repeated-entity spatiotemporal sensing"
@@ -51,6 +62,10 @@ journal_articles:
     license: "CC BY 4.0"
 
   - key: rsl-2026-information-proxy
+    citations: 4
+    group: "sekhar"
+    question: "Should satellite soil-moisture estimates be tuned separately for each soil type?"
+    answer: "Only for some soils. Tuning clearly helped in sandy loam but not in clay, where the radar signal carries too little information."
     authors: ["Rao, S.", "Gupta, V.", "Murugesan, S.", "Zribi, M.", "Muddu, S."]
     year: 2026
     title: "An information proxy framework that explains why soil-specific radar calibration succeeds in sandy textures but fails in clay"
@@ -63,6 +78,10 @@ journal_articles:
     theme: "remote-sensing"
 
   - key: isp-2026-digital-twins
+    citations: 10
+    group: "juelich"
+    question: "When does a farm need a digital twin, and when is an ordinary model enough?"
+    answer: "A twin earns its cost when decisions need real-time feedback. For research and policy, coupled models are enough."
     authors: ["Rao, S.", "Ahmadi, S. H.", "Leitner, D.", "Vianna, M.", "Bauer, F. M.", "Seidel, S. J.", "Schnepf, A."]
     year: 2026
     title: "Integrated modeling approaches for agricultural digital twins: the role of process based models, agent based models, machine learning, and model coupling"
@@ -77,6 +96,10 @@ journal_articles:
     license: "CC BY 4.0"
 
   - key: vzj-2020-review
+    citations: 106
+    group: "uclouvain"
+    question: "Can electrical measurements tell us what roots are doing underground?"
+    answer: "They are promising, but not there yet. Sizing roots by passing current through the stem is unreliable, and better models of small-scale root behaviour are needed."
     authors: ["Ehosioke, S.", "Nguyen, F.", "Rao, S.", "Kremer, T.", "Placencia-Gomez, E.", "Huisman, J. A.", "Kemna, A.", "Javaux, M.", "Garré, S."]
     year: 2020
     title: "Sensing the electrical properties of roots: A review"
@@ -91,6 +114,11 @@ journal_articles:
     theme: "geophysics"
 
   - key: pls-2020-ert-water-deficit
+    data: { doi: "10.5281/zenodo.3750198", kind: "Field data", title: "Electrical imaging of plants under water deficit", year: 2020 }
+    citations: 41
+    group: "uclouvain"
+    question: "Can we see how deep different plants drink without digging them up?"
+    answer: "Yes, when the soil is dry. Electrical imaging showed cocksfoot and ryegrass drawing water from shallower soil than white clover."
     authors: ["Rao, S.", "Lesparre, N.", "Flores-Orozco, A.", "Wagner, F.", "Kemna, A.", "Javaux, M."]
     year: 2020
     title: "Imaging plant responses to water deficit using electrical resistivity tomography"
@@ -105,6 +133,10 @@ journal_articles:
     theme: "geophysics"
 
   - key: vzj-2019-maize-roots
+    citations: 52
+    group: "uclouvain"
+    question: "Do roots distort the electrical measurements used to map soil water?"
+    answer: "Yes, and far more in sand than in loam. In simulations, each 1% rise in root volume added 4–18% uncertainty in sand, against 0.2–1.5% in loam."
     authors: ["Rao, S.", "Meunier, F.", "Ehosioke, S.", "Lesparre, N.", "Kemna, A.", "Nguyen, F.", "Garré, S.", "Javaux, M."]
     year: 2019
     title: "Impact of maize roots on soil–root electrical conductivity: A simulation study"
@@ -119,6 +151,10 @@ journal_articles:
     theme: "geophysics"
 
   - key: pop-2013-magnetic-nozzle
+    citations: 32
+    group: "huntsville"
+    question: "What waves form in the exhaust plume of a plasma source?"
+    answer: "Mainly ion Bernstein waves, strongest along the plume's dense cone-shaped edge, where ions are turned back and stream against each other."
     authors: ["Singh, N.", "Rao, S.", "Ranganath, P."]
     year: 2013
     title: "Waves generated in the plasma plume of helicon magnetic nozzle"
@@ -131,6 +167,10 @@ journal_articles:
     theme: "plasma-physics"
 
   - key: pop-2012-alfven-turbulence
+    citations: 4
+    group: "huntsville"
+    question: "How does one large magnetic wave in a plasma turn into turbulence?"
+    answer: "In simulations, a large standing wave carved the plasma into dense and thin regions, then broke up into many small waves across a broad range of frequencies."
     authors: ["Singh, N.", "Rao, S."]
     year: 2012
     title: "Plasma turbulence driven by transversely large-scale standing shear Alfvén waves"
@@ -143,6 +183,10 @@ journal_articles:
     theme: "plasma-physics"
 
   - key: pop-2012-double-layers
+    citations: 40
+    group: "huntsville"
+    question: "Can a simulation reproduce the sharp voltage step seen in a laboratory plasma device?"
+    answer: "Yes. It formed as plasma spread into a widening magnetic field, in good agreement with measurements from an Australian experiment."
     authors: ["Rao, S.", "Singh, N."]
     year: 2012
     title: "Numerical simulation of current-free double layers created in a helicon plasma device"
@@ -155,7 +199,28 @@ journal_articles:
     theme: "plasma-physics"
 
 book_chapters:
+  # Title, editors and date from the publisher's page (December 2026). Not out
+  # yet: drop `status` and add pages and DOI once it is published.
+  - key: aap-2027-uav-precision-farming
+    group: "independent"
+    question: "How can drones help farmers watch their crops and make decisions in real time?"
+    answer: "They give timely, detailed data on crops and soil across whole fields, where fixed ground sensors see only single points."
+    authors: ["Rao, S.", "Ranganath, P."]
+    year: 2027
+    title: "Unmanned aerial vehicles (UAV)-based high-throughput monitoring and real-time decision support in precision farming"
+    book: "Geospatial Intelligence with Unmanned Aerial Vehicles: Advancements and Applications"
+    chapter: 6
+    editors: ["Sood, V.", "Tiwari, R. K.", "Jha, P. K.", "Bhati, N."]
+    publisher: "Apple Academic Press"
+    status: "In production, due April 2027"
+    url: "https://appleacademicpress.com/geospatial-intelligence-with-unmanned-aerial-vehicles-advancements-and-applications/9781779647993"
+    theme: "digital-twins"
+
   - key: springer-2025-climate-resilient
+    citations: 11
+    group: "independent"
+    question: "Can large language models be adapted for agriculture?"
+    answer: "This chapter looks at how they could be, with a focus on helping farms deal with climate change."
     authors: ["Rao, S.", "Ranganath, P."]
     year: 2025
     title: "Climate-resilient agriculture: Leveraging language models for mitigation and adaptation"
@@ -199,18 +264,35 @@ conference_presentations:
     proceedings: "Geophysical Research Abstracts, 19, EGU2017-4405"
     theme: "geophysics"
 
-# Themes used by the Publications filter UI.
+# Google Scholar total for the whole profile, conference work included, so it is
+# larger than the per-paper `citations` above added up. Update both together.
+scholar:
+  citations: 316
+  as_of: "December 2026"
+
+# Research areas. They structure the Publications page and its Topic filter.
+# `id` also picks the drawing in partials/area-figure.html.
 themes:
   - id: "remote-sensing"
     label: "Earth Observation"
+    does: "I turn satellite radar into estimates of soil wetness, and use them to check whether work done on the land has lasted."
+    figure: "Wet soil sends back a stronger radar echo than dry soil."
   - id: "geophysics"
     label: "Geophysics & Sensing"
+    does: "I use electrical currents, radar pulses and buried sensors to follow water and roots without digging them up."
+    figure: "How easily current passes depends on the water and roots in its path."
   - id: "digital-twins"
-    label: "Digital Twins"
+    label: "Crop Models & Digital Twins"
+    does: "I work on virtual versions of crops and farms: which models and data they need, and when something simpler will do."
+    figure: "Field data keeps the virtual crop up to date, and the virtual crop informs decisions."
   - id: "scientific-ai"
     label: "Scientific AI"
+    does: "I test whether a model has learned how a system behaves, or only remembers the places it was shown."
+    figure: "Hide whole fields and whole dates, then see if the model still works."
   - id: "plasma-physics"
     label: "Plasma Physics"
+    does: "I simulated plasmas particle by particle, to see how they expand, accelerate and turn turbulent."
+    figure: "Plasma leaves the source and spreads along a widening magnetic field."
 
 # Accepted manuscripts not yet online. Deliberately kept OUT of the peer-reviewed
 # lists (no DOI yet) and rendered only when `show_forthcoming` is true, so nothing
@@ -220,6 +302,9 @@ show_forthcoming: true
 forthcoming:
   # Accepted after revision R2 (manuscript PLSO-D-26-04135R2), November 2026.
   - key: pls-2026-root-distribution
+    group: "independent"
+    question: "When does it matter how a crop model spreads roots through the soil?"
+    answer: "When dryness varies with depth just where the root profiles differ, not simply in the driest years. One simulation usually predicts the direction of the effect."
     authors: ["Rao, S."]
     year: 2026
     title: "Vertical variation in root-zone water stress explains when root distribution matters for simulated plant water uptake"
@@ -228,21 +313,79 @@ forthcoming:
     theme: "digital-twins"
 
 # Manuscripts submitted and under peer review. Listed only under their own
-# "In review" heading, never counted as published or accepted.
+# "Submitted and in review" heading, never counted as published or accepted. They carry a
+# question but no answer: findings are not advertised before peer review.
 show_under_review: true
 under_review:
-  - key: jhrs-2026-smap-gap-reconstruction
-    authors: ["Rao, S.", "Shaju, A. P.", "Fang, B.", "Lakshmi, V.", "Ruiz, L.", "Muddu, S."]
-    year: 2026
-    title: "Reconstructing monsoon soil moisture from Sentinel-1 during SMAP-400m coverage gaps: conditional skill, scale limits, and a decadal wetting trend in semi-arid India"
-    journal: "Journal of Hydrology: Regional Studies"
-    status: "In review"
-    theme: "remote-sensing"
-
-  - key: envman-2026-treatment-rule-transfer
+  # Revised version, retitled; earlier title "Evaluating the transferability of
+  # soil-based conservation treatment rules across watersheds in Karnataka, India".
+  - key: disoil-2026-bunding-rule-transfer
+    group: "sekhar"
+    question: "Can one watershed's soil conservation plan draft the next one's?"
     authors: ["Rao, S.", "Ranganath, P.", "Dharumarajan, S.", "Murthy, S.", "Ruiz, L.", "Muddu, S."]
     year: 2026
-    title: "Evaluating the transferability of soil-based conservation treatment rules across watersheds in Karnataka, India"
-    journal: "Environmental Management"
+    title: "How well do soil-based bunding rules transfer across watersheds in Karnataka, India?"
+    journal: "Discover Soil"
     status: "In review"
     theme: "scientific-ai"
+
+  - key: pls-2026-compensatory-uptake
+    group: "independent"
+    question: "When soil dries unevenly, how far do maize roots switch to the wetter layers?"
+    authors: ["Rao, S."]
+    year: 2026
+    title: "Field constraints on compensatory root water uptake in maize under uneven soil drying"
+    journal: "Plant and Soil"
+    status: "Submitted"
+    theme: "geophysics"
+
+  - key: nsg-2026-crosshole-gpr
+    data: { doi: "10.5281/zenodo.25237800", kind: "Code and processed data", title: "Crosshole radar and soil water", year: 2026 }
+    group: "independent"
+    question: "How much can radar between buried tubes really tell us about soil water?"
+    authors: ["Rao, S."]
+    year: 2026
+    title: "Limits of horizontal crosshole ground-penetrating radar for monitoring soil water variability: Implications for survey design and interpretation"
+    journal: "Near Surface Geophysics"
+    status: "Submitted"
+    theme: "geophysics"
+
+# Not currently with a journal. No journal names here, and never counted.
+show_in_preparation: true
+in_preparation:
+  - key: prep-smap-gap-reconstruction
+    data: { doi: "10.5281/zenodo.21395663", kind: "Processed data and code", title: "A reconstructed decade of surface soil moisture", year: 2026 }
+    group: "sekhar"
+    question: "Is a semi-arid Indian watershed getting wetter, once the satellite's monsoon gaps are filled?"
+    authors: ["Rao, S.", "Shaju, A. P.", "Fang, B.", "Lakshmi, V.", "Ruiz, L.", "Muddu, S."]
+    title: "Reconstructing monsoon soil moisture from Sentinel-1 during SMAP-400m coverage gaps: conditional skill, scale limits, and a decadal wetting trend in semi-arid India"
+    status: "In preparation"
+    theme: "remote-sensing"
+
+  # Author list and title not settled, so neither is stated.
+  - key: prep-berambadi-groundwater-data
+    group: "sekhar"
+    question: "What do groundwater measurements show beneath the Berambadi catchment?"
+    title: "Data paper on groundwater measurements in the Berambadi catchment"
+    credit: "With Sekhar Muddu's group, IISc"
+    status: "In preparation"
+    theme: "geophysics"
+
+# Who the work was done with. Every paper sets `group` to one of these ids.
+# Rule: Muddu is an author -> sekhar; only Rao, or Rao and Ranganath -> independent.
+groups:
+  - id: "independent"
+    label: "Independent research"
+    note: "Sole author, or with Praveen Ranganath"
+  - id: "sekhar"
+    label: "Sekhar Muddu's group"
+    note: "IISc Bengaluru"
+  - id: "juelich"
+    label: "Digital twins team"
+    note: "Forschungszentrum Jülich"
+  - id: "uclouvain"
+    label: "PhD research"
+    note: "UCLouvain"
+  - id: "huntsville"
+    label: "Plasma physics"
+    note: "UA Huntsville"

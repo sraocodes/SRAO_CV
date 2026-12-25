@@ -1,86 +1,145 @@
 {{ define "main" }}
 {{- $r := .Site.Data.roles -}}
 {{- $prof := .Site.Data.profiles.profiles -}}
+{{- $essays := (site.GetPage "/writing/essays").RegularPages -}}
 <article class="page-head">
   <div class="wrap">
     <p class="eyebrow">About</p>
     <h1>Sathyanarayan Rao</h1>
+    <p class="lede">
+      I'm a computational scientist, based on Earth. I also take photographs, ride
+      motorcycles slowly, and write.
+    </p>
+    <nav class="btn-row" aria-label="On this page">
+      <a class="btn" href="#work">Work</a>
+      <a class="btn" href="#photographs">Photographs</a>
+      <a class="btn" href="#riding">Riding</a>
+      <a class="btn" href="#writing">Writing</a>
+      <a class="btn" href="#elsewhere">Elsewhere</a>
+    </nav>
   </div>
 </article>
 
-<div class="wrap about-grid">
-  <div class="about-body prose">
-    <p class="lede">
-      I'm a computational scientist, based on Earth. I like taking difficult
-      scientific problems and making them computationally tractable.
-    </p>
-    <p>
-      My work has moved across quite different areas. I started with computational
-      plasma physics, later worked on laser experiments and optoelectronic modelling,
-      and did my PhD on geoelectrical methods for studying plant roots and soil-water
-      processes. At Forschungszentrum Jülich I worked on coupling crop and root
-      models. At IISc I now work mainly on remote sensing, soil moisture and
-      watershed hydrology.
-    </p>
-    <p>
-      I don't think of these as one perfectly connected research programme. I enjoy
-      computational problems — numerical modelling, differential equations, sensing
-      and scientific software — and the subject matter followed from that.
-    </p>
-    <p>
-      More recently I've also been working with frontier AI systems. I design and
-      evaluate difficult scientific tasks used to test and improve models, including
-      work on systems before public release: writing problems, finding where models
-      fail, and looking at whether they are actually reasoning through something or
-      recognising it. I also use coding agents and other AI tools heavily in my own
-      work.
-    </p>
-    <p>
-      Outside research I write books and essays, make
-      <a href="https://www.youtube.com/@ComputeStories" target="_blank" rel="noopener">Compute Stories</a>
-      on YouTube, contribute to the Young Hydrologic Society, take photographs, and
-      ride motorcycles. I'm also an amateur astronomy enthusiast, which is roughly
-      where "based on Earth" comes from.
-    </p>
+<section class="section" id="work">
+  <div class="wrap about-grid">
+    <div class="about-body prose">
+      <h2>Work</h2>
+      <p>
+        I like taking difficult scientific problems and making them computationally
+        tractable. I started with computational plasma physics, later worked on laser
+        experiments and optoelectronic modelling, and did my PhD on geoelectrical
+        methods for studying plant roots and soil-water processes. At
+        Forschungszentrum Jülich I worked on coupling crop and root models. At IISc I
+        now work mainly on remote sensing, soil moisture and watershed hydrology.
+      </p>
+      <p>
+        I don't think of these as one perfectly connected research programme. I enjoy
+        computational problems — numerical modelling, differential equations, sensing
+        and scientific software — and the subject matter followed from that.
+      </p>
+      <p>
+        In 2026 I also designed and evaluated difficult scientific tasks used to test
+        frontier AI systems, some of them before public release. I use coding agents
+        and other AI tools heavily in my own work.
+      </p>
+    </div>
+
+    <aside class="about-side">
+      <section>
+        <h2 class="pub-group__head">Now</h2>
+        <ul class="side-list">
+          {{- range $r.current }}
+            <li><b>{{ .title }}</b><br><span class="muted">{{ .org }}</span></li>
+          {{- end }}
+        </ul>
+      </section>
+      <section>
+        <h2 class="pub-group__head">Education</h2>
+        <ul class="side-list">
+          {{- range $r.education }}
+            <li><b>{{ .degree }}</b><br><span class="muted">{{ .school }}, {{ .year }}</span></li>
+          {{- end }}
+        </ul>
+      </section>
+    </aside>
   </div>
+</section>
 
-  <aside class="about-side">
-    <section>
-      <h2 class="pub-group__head">Now</h2>
-      <ul class="side-list">
-        {{- range $r.current }}
-          <li><b>{{ .title }}</b><br><span class="muted">{{ .org }}</span></li>
-        {{- end }}
-      </ul>
-    </section>
+<section class="section section--sunken register-personal" id="photographs">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Photographs</h2>
+      <div class="btn-row">
+        <a class="btn" href="{{ "/archive/photography/" | relURL }}">All photographs &rarr;</a>
+        <a class="btn" href="https://www.shutterstock.com/g/sathyanarayanrao" target="_blank" rel="noopener">Shutterstock &nearr;</a>
+      </div>
+    </div>
+    {{ partial "photo-grid.html" (dict "photos" (first 5 .Site.Data.photos.photos) "lead" true) }}
+  </div>
+</section>
 
-    <section>
-      <h2 class="pub-group__head">Education</h2>
-      <ul class="side-list">
-        {{- range $r.education }}
-          <li><b>{{ .degree }}</b><br><span class="muted">{{ .school }}, {{ .year }}</span></li>
-        {{- end }}
-      </ul>
-    </section>
+<section class="section register-personal" id="riding">
+  <div class="wrap riding">
+    <div class="prose">
+      <h2>Riding, slowly</h2>
+      <p>
+        I got my first motorcycle at 35. I own two in this <em>janma</em>: a TVS Ronin
+        for the city, and a KTM 390 Adventure, chosen for traction control and cruise
+        control, for the long rides I still hope to do. I never go above 75 km/h, on
+        either of them.
+      </p>
+      <p>
+        In Bengaluru traffic I'm usually at 25 or 30, which makes me an obstacle to
+        some people. I'm fine with that. Riding safely is the part of it I'm proud of.
+      </p>
+      <p><a href="{{ "/writing/essays/bengaluru-traffic-experiment/" | relURL }}">Bengaluru Traffic: A Daily Near-Death Experiment</a></p>
+    </div>
+    <div>
+      {{ partial "photo-grid.html" (dict "photos" .Site.Data.photos.bikes "pair" true) }}
+    </div>
+  </div>
+  <div class="wrap">{{ partial "stopping-distance.html" . }}</div>
+</section>
 
-    <section class="register-personal">
-      <h2 class="pub-group__head">Elsewhere</h2>
+<section class="section register-personal" id="writing">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Writing</h2>
+      <div class="btn-row">
+        <a class="btn" href="{{ "/writing/" | relURL }}">All writing &rarr;</a>
+        <a class="btn" href="{{ "/books/" | relURL }}">Books &rarr;</a>
+      </div>
+    </div>
+    <ul class="post-list">
+      {{- range first 3 $essays }}{{ partial "components/post-card.html" (dict "page" .) }}{{ end }}
+    </ul>
+  </div>
+</section>
+
+<section class="section register-personal" id="elsewhere">
+  <div class="wrap elsewhere">
+    <div class="prose">
+      <h2>Elsewhere</h2>
+      <p>
+        I make
+        <a href="https://www.youtube.com/@ComputeStories" target="_blank" rel="noopener">Compute Stories</a>
+        on YouTube and contribute to the Young Hydrologic Society. I'm also an amateur
+        astronomy enthusiast, which is roughly where "based on Earth" comes from.
+      </p>
+      <p>
+        Older things are in <a href="{{ "/archive/" | relURL }}">the archive</a>:
+        coursework, early computing, and what is now
+        <a href="{{ "/archive/computing-history/" | relURL }}">deprecated</a>.
+      </p>
+    </div>
+    <div>
       <div class="profile-chips">
         {{- range $prof }}{{ partial "components/profile-chip.html" (dict "p" .) }}{{ end }}
       </div>
       <p class="muted side-note">
         {{ partial "pokeball.html" . }} Still collecting them.
       </p>
-    </section>
-
-    <section class="register-personal">
-      <h2 class="pub-group__head">Deeper</h2>
-      <ul class="side-list">
-        <li><a href="{{ "/archive/" | relURL }}">The archive</a><br><span class="muted">Coursework, early computing, photography</span></li>
-        <li><a href="{{ "/archive/photography/" | relURL }}">Photography</a></li>
-        <li><a href="{{ "/archive/computing-history/" | relURL }}">Deprecated</a></li>
-      </ul>
-    </section>
-  </aside>
-</div>
+    </div>
+  </div>
+</section>
 {{ end }}

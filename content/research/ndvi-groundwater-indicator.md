@@ -15,6 +15,7 @@ summary: Independent analysis testing whether block-scale Sentinel-2 peak-NDVI t
   track CGWB groundwater extraction gradients across six over-exploited blocks in
   Tiruvannamalai district, Tamil Nadu. Found a borderline-significant positive association
   (r=0.814, p=0.049).
+approach: [satellite, learn]
 ---
 
 **Question:** Can freely available satellite vegetation trends serve as an annual spatial indicator of groundwater extraction intensity between CGWB assessment cycles?

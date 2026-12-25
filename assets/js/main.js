@@ -63,28 +63,42 @@
 
   /* ---- Filtering + search ------------------------------------------------
    * Any container with [data-filterable] gets theme buttons and/or a search
-   * box. Items carry data-theme-key and data-search text.
+   * box. Items carry data-theme-key and data-search text. A button may name
+   * another facet with data-facet="role", matched against data-role-key; facets
+   * combine. [data-dot] marks in a chart dim instead of disappearing.
    */
   document.querySelectorAll("[data-filterable]").forEach(function (scope) {
     var items = Array.prototype.slice.call(scope.querySelectorAll("[data-item]"));
-    var buttons = Array.prototype.slice.call(scope.querySelectorAll(".filter"));
+    var buttons = Array.prototype.slice.call(scope.querySelectorAll(".filter[data-filter]"));
     var input = scope.querySelector("[data-search-input]");
     var empty = scope.querySelector("[data-empty]");
     var counter = scope.querySelector("[data-count]");
-    var activeTheme = "all";
+    var dots = Array.prototype.slice.call(scope.querySelectorAll("[data-dot]"));
+    var active = {};
+
+    function facetOf(btn) { return btn.getAttribute("data-facet") || "theme"; }
+
+    function matches(el) {
+      return Object.keys(active).every(function (facet) {
+        return active[facet] === "all" ||
+          (el.getAttribute("data-" + facet + "-key") || "").split(" ").indexOf(active[facet]) !== -1;
+      });
+    }
 
     function run() {
       var q = input ? input.value.trim().toLowerCase() : "";
       var shown = 0;
 
       items.forEach(function (item) {
-        var themeOk = activeTheme === "all" ||
-          (item.getAttribute("data-theme-key") || "").split(" ").indexOf(activeTheme) !== -1;
         var textOk = !q || (item.getAttribute("data-search") || "").toLowerCase().indexOf(q) !== -1;
-        var visible = themeOk && textOk;
+        var visible = matches(item) && textOk;
 
         item.setAttribute("data-hidden", visible ? "false" : "true");
         if (visible) shown++;
+      });
+
+      dots.forEach(function (dot) {
+        dot.setAttribute("data-dim", matches(dot) ? "false" : "true");
       });
 
       if (empty) empty.setAttribute("data-hidden", shown === 0 ? "false" : "true");
@@ -99,11 +113,21 @@
 
     buttons.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        activeTheme = btn.getAttribute("data-filter") || "all";
+        var facet = facetOf(btn);
+        active[facet] = btn.getAttribute("data-filter") || "all";
         buttons.forEach(function (b) {
-          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          if (facetOf(b) === facet) b.setAttribute("aria-pressed", b === btn ? "true" : "false");
         });
         run();
+      });
+    });
+
+    // A chart mark links to a card that may be filtered out or in the other
+    // view, so clear the way before the browser follows the anchor.
+    dots.forEach(function (dot) {
+      dot.addEventListener("click", function () {
+        scope.querySelectorAll('.filter[data-filter="all"], [data-view-btn="questions"]')
+          .forEach(function (b) { b.click(); });
       });
     });
 
@@ -134,5 +158,41 @@
         });
       });
     });
+  });
+
+  /* ---- Photographs: open large, with previous and next -------------------- */
+  document.querySelectorAll("[data-gallery]").forEach(function (gallery) {
+    var links = Array.prototype.slice.call(gallery.querySelectorAll("a[data-caption]"));
+    var viewer = gallery.querySelector("dialog");
+    if (!viewer || !viewer.showModal) return;
+    var img = viewer.querySelector("img");
+    var at = 0;
+
+    function show(i) {
+      at = (i + links.length) % links.length;
+      var d = links[at].dataset;
+      img.src = links[at].href;
+      img.alt = d.caption;
+      viewer.querySelector("figcaption b").textContent = d.caption;
+      viewer.querySelector("figcaption span").textContent = [d.details, d.when].filter(Boolean).join(" ");
+    }
+
+    links.forEach(function (link, i) {
+      link.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        show(i);
+        viewer.showModal();
+      });
+    });
+    viewer.querySelector("[data-prev]").addEventListener("click", function () { show(at - 1); });
+    viewer.querySelector("[data-next]").addEventListener("click", function () { show(at + 1); });
+    viewer.querySelector("[data-close]").addEventListener("click", function () { viewer.close(); });
+    viewer.addEventListener("click", function (e) { if (e.target === viewer) viewer.close(); });
+    viewer.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") show(at - 1);
+      if (e.key === "ArrowRight") show(at + 1);
+    });
+    viewer.addEventListener("close", function () { links[at].focus(); });
   });
 })();

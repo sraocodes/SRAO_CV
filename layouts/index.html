@@ -9,19 +9,18 @@
   <div class="wrap hero__inner">
     <div class="hero__body">
       <h1 class="hero__name">Sathyanarayan Rao<span class="cred">, PhD</span></h1>
-      <p class="hero__role">Computational Scientist · Scientific R&amp;D<br>Modelling, Sensing &amp; Scientific AI</p>
+      <p class="hero__role">Computational Scientist<br>Soil, Water &amp; Roots · Sensing · Modelling</p>
       <div class="hero__text">
         <p class="hero__claim">I make hard scientific problems computable.</p>
         <p>
-          I've worked on plasma physics, optoelectronics, geoelectrical sensing, crop
-          models, remote sensing and hydrology. The problems changed; computation
-          stayed the common element — numerical modelling, differential equations,
-          scientific software and data.
+          Most of them are about soil, water and roots. I look at them from
+          satellites, measure them with electrical currents and radar, and model
+          how crops use the water they find.
         </p>
         <p>
-          More recently AI has become another part of that toolbox, both for
-          scientific computing and for evaluating frontier AI systems on hard
-          scientific problems.
+          I came to this from plasma physics and optics. The subjects changed, and
+          I kept simulating, measuring and writing the code. AI is one of the
+          tools, and I also study when it can be trusted.
         </p>
       </div>
       <div class="btn-row">
@@ -58,30 +57,59 @@
   </div>
 </section>
 
-{{/* ---------- 3. What I've worked on ---------- */}}
-<section class="section throughline">
+{{/* ---------- 3. The work so far, as one chart ---------- */}}
+{{- $tr := $roles.trajectory -}}
+{{- $out := $pubs.forthcoming | append $pubs.journal_articles -}}
+{{- range $pubs.book_chapters }}{{ if not (isset . "status") }}{{ $out = $out | append . }}{{ end }}{{ end -}}
+{{- $hl := $tr.highlight -}}
+<section class="section">
   <div class="wrap">
-    <p class="eyebrow">What I've worked on</p>
-    <h2 class="throughline__claim">
-      Different problems, same tools
-    </h2>
-    <p class="lede throughline__lede">
-      I didn't plan this as one continuous research programme. I moved across
-      problems that looked interesting and used computation on them.
-    </p>
-    <ol class="timeline">
-      {{- range $roles.trajectory.stages }}
-        {{ partial "components/timeline-item.html" (dict "stage" .) }}
+    <p class="eyebrow">The work so far</p>
+    <div class="section-head">
+      <h2>From plasma to soil</h2>
+      <a class="btn" href="{{ "/publications/" | relURL }}">Every paper, by area &rarr;</a>
+    </div>
+    <div class="work" style="--before: {{ sub $hl $tr.from }}">
+      <div class="work__row work__row--axis" aria-hidden="true">
+        <span></span>
+        <div class="work__track">
+          {{- range $i, $yr := seq $tr.from $hl }}
+          <span class="work__year{{ if eq $yr $hl }} is-now{{ else if or (ne (mod $i 3) 0) (eq $yr (sub $hl 1)) }} is-minor{{ end }}" style="grid-column: {{ add $i 1 }}">{{ $yr }}</span>
+          {{- end }}
+        </div>
+      </div>
+      {{- range $a := $tr.areas }}
+      {{- $mine := slice }}
+      {{- with $a.papers }}{{ $mine = where $out "theme" . }}{{ end }}
+      <div class="work__row">
+        <h3 class="work__label">{{ $a.label }}</h3>
+        <div class="work__track">
+          {{- range $a.spans }}
+          <span class="work__bar" style="grid-column: {{ add (sub .from $tr.from) 1 }} / {{ add (sub .to $tr.from) 2 }}"><span>{{ .where }}</span></span>
+          {{- end }}
+          {{- range $yr := uniq (apply $mine "index" "." "year") }}
+          {{- if le $yr $hl }}
+          <span class="work__papers" style="grid-column: {{ add (sub $yr $tr.from) 1 }}">
+            {{- range where $mine "year" $yr }}<a href="{{ "/publications/" | relURL }}#{{ .key }}" title="{{ .question }}"><span class="visually-hidden">{{ $yr }}: {{ .question }}</span></a>{{ end -}}
+          </span>
+          {{- end }}
+          {{- end }}
+        </div>
+      </div>
       {{- end }}
-    </ol>
-    {{- with $roles.trajectory.now_note }}
-      <p class="throughline__now">{{ . }}</p>
-    {{- end }}
+    </div>
+    {{- $py := len (where $pubs.journal_articles "year" $hl) }}
+    <p class="work__note">
+      <b>{{ $hl }} is the busiest year so far:</b> {{ $py }} journal articles published,
+      {{ len $pubs.forthcoming }} accepted and {{ len $pubs.under_review }} submitted.
+      <span class="muted">Each dot is a paper. Select one to read what it asked.</span>
+    </p>
   </div>
 </section>
 
 {{/* ---------- 4. Research, by question ---------- */}}
 {{- $research := where .Site.RegularPages "Section" "research" -}}
+{{- $papers := $pubs.forthcoming | append $pubs.journal_articles | append $pubs.under_review -}}
 <section class="section">
   <div class="wrap">
     <p class="eyebrow">Research</p>
@@ -90,25 +118,35 @@
       <a class="btn" href="{{ "/research/" | relURL }}">All projects &rarr;</a>
     </div>
     <div class="theme-list">
-      {{- range $themes }}
-        {{- $t := . }}
+      {{- range $t := $themes }}
         {{- $in := where $research "Params.theme" $t.id }}
         {{- $lead := index (sort (where $in "Params.featured" true) "Params.weight") 0 }}
         {{- if not $lead }}{{ $lead = index (sort $in "Params.weight") 0 }}{{ end }}
-        <article class="theme-row">
+        <article class="theme-row theme-row--fig">
+          {{ partial "area-figure.html" (dict "id" $t.figure) }}
           <div class="theme-row__q">
-            <h3><a href="{{ "/research/" | relURL }}#{{ $t.id }}">{{ $t.question }}</a></h3>
             <p class="theme-row__label">{{ $t.label }}</p>
+            <h3><a href="{{ "/research/" | relURL }}#{{ $t.id }}">{{ $t.question }}</a></h3>
+            <p>{{ $t.blurb }}</p>
           </div>
           <div class="theme-row__body">
-            <p>{{ $t.blurb }}</p>
+            <ul class="theme-row__papers">
+              {{- range $t.recent }}
+              {{- range where $papers "key" . }}
+              <li>
+                <a href="{{ "/publications/" | relURL }}#{{ .key }}">{{ .question }}</a>
+                <span><em>{{ .journal }}</em>, {{ .year }}{{ if in (slice "Accepted" "Submitted" "In review") .status }} <span class="pub__status">{{ .status }}</span>{{ end }}</span>
+              </li>
+              {{- end }}
+              {{- end }}
+            </ul>
             {{- with $lead }}
               <p class="theme-row__lead">
-                <span class="muted">Representative work —</span>
+                <span class="muted">Project:</span>
                 <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                <span class="muted">({{ len $in }} in total)</span>
               </p>
             {{- end }}
-            <p class="theme-row__count">{{ len $in }} project{{ if ne (len $in) 1 }}s{{ end }}</p>
           </div>
         </article>
       {{- end }}
@@ -122,10 +160,10 @@
     <p class="eyebrow">Publications</p>
     <div class="section-head">
       <h2>Recent peer-reviewed work</h2>
-      <a class="btn" href="{{ "/publications/" | relURL }}">All {{ len $pubs.journal_articles }} articles &rarr;</a>
+      <a class="btn" href="{{ "/publications/" | relURL }}">All {{ add (len $pubs.journal_articles) (len $pubs.forthcoming) }} articles &rarr;</a>
     </div>
     <ol class="pub-list pub-list--plain">
-      {{- range first 4 (sort $pubs.journal_articles "year" "desc") }}
+      {{- range $pubs.forthcoming | append (first 4 (sort $pubs.journal_articles "year" "desc")) }}
         {{ partial "components/publication.html" (dict "pub" . "me" $pubs.me "kind" "journal" "numbered" false) }}
       {{- end }}
     </ol>

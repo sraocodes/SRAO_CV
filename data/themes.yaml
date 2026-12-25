@@ -1,23 +1,118 @@
 # The five research themes, each phrased as the question the work answers.
 # Adding a project means setting `theme:` to one of these ids — nothing else.
+# `figure` picks a drawing from partials/area-figure.html. `recent` lists paper
+# keys from publications.yaml, shown on the homepage; status comes from there.
 themes:
   - id: "water"
     question: "Can you see soil water from orbit?"
     label: "Earth Observation & Hydrology"
-    blurb: "Satellite radar and passive microwave turned into soil moisture you can actually use — retrieval, sensor fusion and decade-scale records over semi-arid monsoon catchments."
+    blurb: "Satellite radar turned into soil moisture you can use, then used to check whether bunds and trenches keep working, and whether one watershed's conservation plan can guide the next."
+    figure: "remote-sensing"
+    recent: ["soisec-2026-sentinel1-watershed", "disoil-2026-bunding-rule-transfer"]
+    steps:
+      - { do: "Look from orbit", with: "Sentinel-1 radar, SMAP" }
+      - { do: "Check on the ground", with: "Soil probes, rain gauges" }
+      - { do: "Turn echo into moisture", with: "Calibration by soil type" }
+      - { do: "Try to break it", with: "Hidden years, untreated land" }
+    result:
+      title: "Did bunds and trenches keep working?"
+      note: "Rise in the radar wetness signal after construction, at comparable rainfall"
+      paper: "soisec-2026-sentinel1-watershed"
+      min: 0
+      max: 25
+      bars:
+        - { label: "Clay", from: 0, to: 22.0, show: "+22.0%" }
+        - { label: "Sandy clay", from: 0, to: 22.4, show: "+22.4%" }
+        - { label: "Sandy loam", from: 0, to: 21.4, show: "+21.4%" }
+        - { label: "Loamy sand", from: 0, to: 20.4, show: "+20.4%" }
+      reading: "Much the same rise in every soil. Radar is a stand-in for moisture, not a direct measurement."
   - id: "roots"
     question: "Can you see a root without digging it up?"
-    label: "Environmental Sensing & Inverse Problems"
-    blurb: "Coupled hydro-geophysical models linking root architecture, water uptake and electrical signature, from virtual rhizotrons to field-scale resistivity surveys."
+    label: "Geophysics, Roots & Soil"
+    blurb: "Electrical currents and ground-penetrating radar used to follow roots and the water they take up, from simulated root systems to maize in the field."
+    figure: "geophysics"
+    recent: ["pls-2026-compensatory-uptake", "nsg-2026-crosshole-gpr"]
+    steps:
+      - { do: "Grow a virtual root", with: "C-RootBox" }
+      - { do: "Let it drink", with: "R-SWMS" }
+      - { do: "Send current through", with: "Gmsh, PyGIMLi" }
+      - { do: "Compare with the field", with: "Electrical and radar surveys" }
+    result:
+      title: "How much do roots blur the picture?"
+      note: "Extra uncertainty in conductivity for each 1% of root volume, simulated"
+      paper: "vzj-2019-maize-roots"
+      min: 0
+      max: 20
+      bars:
+        - { label: "Sand", from: 4, to: 18, show: "4–18%" }
+        - { label: "Loam", from: 0.2, to: 1.5, show: "0.2–1.5%" }
+      reading: "In sand, roots cannot be ignored. In loam, they nearly can."
   - id: "crops"
     question: "Can you simulate a crop before it grows?"
-    label: "Agricultural Modelling & Digital Twins"
-    blurb: "Making independently developed scientific codes talk to each other — process-based crop models coupled to functional-structural root models, packaged so others can run them."
+    label: "Crop Models & Digital Twins"
+    blurb: "Working out when the detail in a crop model matters, and making separately built crop, root and farm models work together."
+    figure: "digital-twins"
+    recent: ["pls-2026-root-distribution", "isp-2026-digital-twins"]
+    steps:
+      - { do: "Start with a crop model", with: "AgroC" }
+      - { do: "Give it real roots", with: "CPlantBox" }
+      - { do: "Make them talk", with: "C++, Fortran, Python" }
+      - { do: "Let others run it", with: "Docker" }
+    result:
+      title: "Can one simulation tell you if roots matter?"
+      note: "What a single reference run got right about the change in water use"
+      paper: "pls-2026-root-distribution"
+      min: 0
+      max: 100
+      bars:
+        - { label: "Size explained", from: 0, to: 72, show: "72%" }
+        - { label: "Direction right", from: 0, to: 99, show: "99%" }
+      reading: "Median over the smooth root profiles tested. One run usually gives the direction and much of the size."
+  - id: "models"
+    question: "Has a model learned, or does it only remember?"
+    label: "Scientific AI"
+    blurb: "Testing machine learning on places and dates it has never seen, and writing hard scientific problems that show where AI systems fail."
+    figure: "scientific-ai"
+    recent: ["nmi-2026-learnability"]
+    steps:
+      - { do: "Train on what is known", with: "68 plots, 22 dates" }
+      - { do: "Hide whole plots", with: "New places" }
+      - { do: "Hide whole dates", with: "New conditions" }
+      - { do: "Keep what survives", with: "Permutation tests" }
+    result:
+      title: "Did weather data really help?"
+      note: "Average change in prediction score (R²) after adding weather data"
+      paper: "nmi-2026-learnability"
+      min: -0.15
+      max: 0.4
+      bars:
+        - { label: "Plots hidden", from: 0, to: 0.34, show: "+0.34" }
+        - { label: "Dates hidden", from: -0.09, to: 0, show: "−0.09" }
+      reading: "It looked like learning until the dates were hidden too."
   - id: "matter"
     question: "Can you simulate it instead of measuring it?"
     label: "Computational Physics"
-    blurb: "Particle-in-cell plasma simulation, Maxwell-Bloch solvers for light-matter interaction, and the laboratory optics that preceded both."
-  - id: "models"
-    question: "Can you tell whether a model reasons or recalls?"
-    label: "Scientific AI"
-    blurb: "Writing hard scientific problems, then testing how frontier AI systems handle them — including models before public release."
+    blurb: "Where I started: simulating plasmas particle by particle, and light moving through matter."
+    figure: "plasma-physics"
+    recent: ["pop-2012-double-layers", "pop-2013-magnetic-nozzle"]
+    steps:
+      - { do: "Load the particles", with: "Electrons and ions" }
+      - { do: "Solve the fields", with: "Electrostatic, then electromagnetic" }
+      - { do: "Move everything", with: "Fortran" }
+      - { do: "Repeat, in parallel", with: "MPI, OpenMP" }
+    result:
+      title: "What does the plume look like?"
+      note: "Simulated electric field as plasma leaves its source, on the left"
+      paper: "pop-2013-magnetic-nozzle"
+      image: "images/waves.png"
+      alt: "Colour map of the simulated electric field, with two bright bands spreading outward from the source"
+      reading: "The strongest structure sits along the edges of the cone."
+
+# Ways of working, for the map at the top of the Research page. Each project lists
+# the ones it uses under `approach`; the counts are worked out from those.
+approaches:
+  - { id: "simulate", label: "Simulate", note: "Build it in code" }
+  - { id: "measure", label: "Measure", note: "Field and laboratory data" }
+  - { id: "satellite", label: "Watch from orbit", note: "Radar and optical" }
+  - { id: "learn", label: "Infer", note: "Statistics, machine learning" }
+  - { id: "build", label: "Build for others", note: "Software, open data" }

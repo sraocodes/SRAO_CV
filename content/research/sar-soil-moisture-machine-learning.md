@@ -14,6 +14,9 @@ methods:
 summary: An information-theoretic account of when soil-texture-specific calibration
   of SAR soil moisture retrieval helps and when it cannot, tested on 677 paired
   observations across five soil textures. Published in Remote Sensing Letters.
+drawing: remote-sensing
+approach: [satellite, learn]
+papers: [rsl-2026-information-proxy]
 ---
 
 **Result:** Developed soil-specific Random Forest calibration achieving **34% accuracy improvement** for sandy textures in SAR-based soil moisture retrieval.

@@ -1,7 +1,7 @@
 ---
 title: "Benchmarks that test whether a model reasons"
 date: "2026-01-01"
-period: "2026–present"
+period: "2026"
 theme: "models"
 weight: 1
 featured: true
@@ -9,6 +9,9 @@ institution: "Mercor Intelligence · Turing"
 role: "Scientific AI Expert; previously Reviewer & Team Lead"
 methods: ["Benchmark design", "Black-box inference", "Adversarial evaluation"]
 summary: "Designing scientific benchmarks and test environments that separate genuine derivation from pattern matching, and probing where frontier models fail on physical and mathematical reasoning."
+drawing: scientific-ai
+approach: [learn, build]
+papers: [nmi-2026-learnability]
 ---
 
 **Scope:** Scientific benchmarks and test environments used to evaluate frontier AI

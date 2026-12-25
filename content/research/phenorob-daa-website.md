@@ -17,6 +17,8 @@ software: true
 videos:
 - title: 'AgroC Crop Model: Installation Guide'
   id: 1E9nW_TAp0c
+drawing: digital-twins
+approach: [build]
 ---
 
 **Scope:** Developed comprehensive documentation platform for agricultural modeling tools integration.

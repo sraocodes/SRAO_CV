@@ -17,6 +17,17 @@ current:
       semi-arid Karnataka — satellite retrieval, field measurement and causal
       evaluation of watershed interventions.
 
+  - key: chakradhari
+    title: "Co-Founder"
+    org: "Chakradhari Computational Technologies Pvt. Ltd., Bengaluru"
+    unit: "Scientific R&D"
+    url: "https://cctech.in"
+    start: "2025-10"
+    end: ""
+    summary: >-
+      A small company taking on hard scientific problems in sensing, Earth
+      observation, inverse problems and scientific software.
+
   - key: consulting
     title: "Independent Research Consultant"
     org: "Independent · Bengaluru, India"
@@ -28,24 +39,12 @@ current:
       Earth observation and scientific software, and seeing what computation can do
       with them.
 
-  - key: ai-eval
-    # title/org match CV.pdf and are what the CV and About pages show.
-    # home_title/home_org are a homepage-only override: the front page should
-    # name the role rather than a single client.
-    title: "Scientific AI Expert"
+past:
+  - title: "Scientific AI Expert"
     org: "Mercor Intelligence"
-    home_title: "AI Evaluator"
-    home_org: "Project-based"
     unit: "Remote · project-based"
     start: "2026-05"
-    home_start: "2026-01"
-    end: ""
-    summary: >-
-      Scientific evaluation and refinement of frontier AI systems, including models
-      before public release. I write hard scientific problems, find where models
-      fail, and study whether they are reasoning through a problem or recognising it.
-
-past:
+    end: "2026-12"
   - title: "Reviewer & Team Lead, Scientific AI Evaluation"
     org: "Turing"
     start: "2026-01"
@@ -87,53 +86,38 @@ past:
     end: "2013"
     logo: "images/uah.png"
 
-# The trajectory shown on the homepage. It is a list of what was worked on and
-# when, not an argument that the career was planned. The subjects changed; the
-# computation is what stayed.
+# The chart on the homepage: one row per area, one bar per spell of work.
+# `papers` is a theme id in publications.yaml; its published and accepted papers
+# are drawn on the bar in the year they came out. `to` is inclusive.
 trajectory:
-  thread: "Computation applied to whatever the problem happened to be"
-  # Shown beneath the timeline, so the present does not read as a destination.
-  now_note: "The last two are happening at once. Watershed hydrology at IISc and frontier-AI evaluation are both current work — not consecutive chapters."
-  stages:
-    - years: "2010–2013"
-      field: "Plasma physics"
-      where: "UA Huntsville"
-      note: "Particle-in-cell simulation extended from 2D electrostatic to 3D electromagnetic, parallelised with MPI/OpenMP."
-      image: "images/waves.png"
-      image_alt: "Simulated Ex field showing wave structure in a helicon plasma plume"
-    - years: "2013–2016"
-      field: "Optoelectronics"
-      where: "Alabama A&M · Paderborn"
-      note: "Laser–matter interaction experiments, then Fortran Maxwell–Bloch solvers for light propagation in excitonic systems."
-      image: "images/bloch2level.jpg"
-      image_alt: "Maxwell-Bloch equations for a two-level excitonic system"
-    - years: "2016–2020"
-      field: "Geoelectrical root sensing"
-      where: "UCLouvain"
-      note: "Coupled hydro-geophysical models linking root architecture, water uptake and electrical signature — field and laboratory ERT."
-      image: "images/eroot1.png"
-      image_alt: "Field electrical resistivity survey over a grass root zone"
-    - years: "2023–2025"
-      field: "Agricultural digital twins"
-      where: "Forschungszentrum Jülich"
-      note: "Coupling process-based crop models with functional–structural root models across C/C++, Fortran and Python."
-      image: "images/DAA.png"
-      image_alt: "Digital Agricultural Avatar: a plant and its coupled model representation"
-    # The present is not a single strand. These two run at the same time, and
-    # `concurrent` marks them so the timeline does not imply one replaced the
-    # other. Rendered as a joined "now" band rather than sequential steps.
-    - years: "2025–"
-      field: "Earth observation & hydrology"
-      where: "IISc Bengaluru"
-      concurrent: true
-      note: "Sentinel-1 soil moisture retrieval, active–passive fusion with SMAP, and decade-scale watershed evaluation across semi-arid Karnataka."
-      image: "images/satellite.png"
-      image_alt: "Satellite Earth observation feeding computational analysis"
-    - years: "2026–"
-      field: "Scientific AI"
-      where: "Project-based"
-      concurrent: true
-      note: "Writing hard scientific problems and evaluating how frontier models handle them — running alongside the hydrology, not after it."
+  from: 2010
+  highlight: 2026
+  areas:
+    - label: "Plasma physics"
+      papers: "plasma-physics"
+      spans:
+        - { from: 2010, to: 2013, where: "UA Huntsville" }
+    - label: "Light and matter"
+      spans:
+        - { from: 2013, to: 2016, where: "Alabama A&M, Paderborn" }
+    - label: "Roots and soil geophysics"
+      papers: "geophysics"
+      spans:
+        - { from: 2016, to: 2020, where: "UCLouvain, PhD" }
+        - { from: 2025, to: 2026, where: "IISc, independent" }
+    - label: "Satellites and watersheds"
+      papers: "remote-sensing"
+      spans:
+        - { from: 2022, to: 2023, where: "IISc" }
+        - { from: 2025, to: 2026, where: "IISc" }
+    - label: "Crop models and digital twins"
+      papers: "digital-twins"
+      spans:
+        - { from: 2023, to: 2026, where: "Jülich, then independent" }
+    - label: "Scientific AI"
+      papers: "scientific-ai"
+      spans:
+        - { from: 2026, to: 2026, where: "Independent" }
 
 # Professional contributions, from the CV.
 service:

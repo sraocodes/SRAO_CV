@@ -16,6 +16,8 @@ summary: Four-year investigation into non-invasive geo-electrical imaging of pla
   water uptake, and electrical signatures. 4 papers, 135+ citations.
 figure: images/eroot1.png
 figure_alt: Field electrical resistivity survey over a grass root zone
+approach: [simulate, measure]
+papers: [vzj-2019-maize-roots, pls-2020-ert-water-deficit, vzj-2020-review]
 ---
 
 **Thesis Title:** "Investigation of signatures of plant roots from non-invasive geo-electrical measurements"

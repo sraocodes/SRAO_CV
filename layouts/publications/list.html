@@ -1,80 +1,243 @@
 {{ define "main" }}
 {{- $p := .Site.Data.publications -}}
+{{- $me := $p.me -}}
 {{- $arts := sort $p.journal_articles "year" "desc" -}}
+{{- $accepted := cond $p.show_forthcoming $p.forthcoming slice -}}
+{{- /* The record: journal articles published or accepted. Everything counted
+       below comes from this list, so submitted work can never inflate it. */ -}}
+{{- $record := $accepted | append $arts -}}
+{{- $total := len $record -}}
+{{- $sole := 0 -}}{{- $first := 0 -}}{{- $contrib := 0 -}}
+{{- range $record -}}
+  {{- $k := (partial "pub-role.html" (dict "pub" . "me" $me)).key -}}
+  {{- if eq $k "sole" }}{{ $sole = add $sole 1 }}{{ $first = add $first 1 }}{{ end -}}
+  {{- if eq $k "first" }}{{ $first = add $first 1 }}{{ end -}}
+  {{- if eq $k "contributing" }}{{ $contrib = add $contrib 1 }}{{ end -}}
+{{- end -}}
+{{- /* Every paper with the stage it has reached. Stage drives the timeline and
+       the order inside each research area; it never feeds the counts above. */ -}}
+{{- $all := slice -}}
+{{- range $accepted }}{{ $all = $all | append (merge . (dict "stage" "accepted")) }}{{ end -}}
+{{- range $arts }}{{ $all = $all | append (merge . (dict "stage" "published")) }}{{ end -}}
+{{- range $p.book_chapters }}{{ $all = $all | append (merge . (dict "stage" (cond (isset . "status") "accepted" "published"))) }}{{ end -}}
+{{- if $p.show_under_review }}{{ range $p.under_review }}{{ $all = $all | append (merge . (dict "stage" "submitted")) }}{{ end }}{{ end -}}
+{{- if $p.show_in_preparation }}{{ range $p.in_preparation }}{{ $all = $all | append (merge . (dict "stage" "preparation")) }}{{ end }}{{ end -}}
+{{- $published := where $all "stage" "published" -}}
+{{- $years := slice -}}
+{{- range $published }}{{ $years = $years | append .year }}{{ end -}}
+{{- $years = sort (uniq $years) -}}
+{{- $stages := slice
+      (dict "id" "accepted" "head" "Accepted, coming out soon" "col" "Accepted")
+      (dict "id" "published" "head" "Published")
+      (dict "id" "submitted" "head" "Submitted" "col" "Submitted")
+      (dict "id" "preparation" "head" "In preparation" "col" "In prep.") -}}
+{{- $pct := math.Round (mul 100.0 (div (float $first) (float $total))) -}}
 <article class="page-head">
   <div class="wrap">
     <p class="eyebrow">Publications</p>
     <h1>{{ .Title }}</h1>
     <p class="lede">
-      {{ len $arts }} peer-reviewed journal articles between {{ (index (last 1 $arts) 0).year }} and {{ (index (first 1 $arts) 0).year }}, alongside
-      {{ len $p.book_chapters }} book chapter{{ if ne (len $p.book_chapters) 1 }}s{{ end }} and {{ len $p.conference_presentations }} conference presentations worth singling out.
-      Author order is exactly as published, and <b>bold</b> marks where I appear.
+      {{ $total }} journal articles and {{ len $p.book_chapters }} book chapters across five areas, from
+      plasma physics to satellite radar. Each one starts with a question.
     </p>
   </div>
 </article>
 
-<div class="wrap" data-filterable>
-  <div class="filters">
-    <button class="filter" data-filter="all" aria-pressed="true">All</button>
-    {{- range $p.themes }}
+<div class="wrap" data-filterable data-viewswitch>
+
+  {{- range first 1 $accepted }}
+  <p class="news"><b>Just accepted</b> <a href="#{{ .key }}">{{ .question }}</a> <span><em>{{ .journal }}</em>{{ if eq (len .authors) 1 }}, sole author{{ end }}</span></p>
+  {{- end }}
+
+  <section class="record" aria-labelledby="record-head">
+    <div class="record__stat">
+      <h2 class="pub-group__head" id="record-head">Authorship</h2>
+      <p class="record__big">{{ $pct }}%</p>
+      <p class="record__cap">first author, {{ $first }} of {{ $total }} journal articles published or accepted</p>
+      <ul class="record__key">
+        <li><span class="mark mark--sole" aria-hidden="true"></span> Sole author <b>{{ $sole }}</b></li>
+        <li><span class="mark mark--first" aria-hidden="true"></span> First author, with others <b>{{ sub $first $sole }}</b></li>
+        <li><span class="mark mark--contributing" aria-hidden="true"></span> Contributing author <b>{{ $contrib }}</b></li>
+      </ul>
+      {{- with $p.scholar }}
+      <p class="record__cites"><b>{{ .citations }}</b> citations on Google Scholar, {{ .as_of }}. I don't put much weight on these numbers; they are here for reference.</p>
+      {{- end }}
+    </div>
+
+    <div class="record__chart">
+      <h2 class="pub-group__head">Past, present and next</h2>
+      <table class="dots" style="--years: {{ len $years }}">
+        <thead>
+          <tr class="dots__era">
+            <td></td>
+            <th scope="colgroup" colspan="{{ len $years }}">Published</th>
+            <th scope="colgroup" colspan="2" class="is-now">Now</th>
+            <th scope="colgroup" class="is-next">Next</th>
+          </tr>
+          <tr>
+            <td></td>
+            {{- range $years }}<th scope="col">{{ . }}</th>{{ end }}
+            {{- range $stages }}{{ if .col }}<th scope="col" class="is-{{ .id }}">{{ .col }}</th>{{ end }}{{ end }}
+          </tr>
+        </thead>
+        <tbody>
+        {{- range $t := $p.themes }}
+          {{- $in := where $all "theme" $t.id }}
+          <tr>
+            <th scope="row"><a href="#{{ $t.id }}">{{ $t.label }}</a></th>
+            {{- range $yr := $years }}
+            <td>{{ range where (where $in "stage" "published") "year" $yr }}{{ template "pub-dot" (dict "pub" . "me" $me) }}{{ end }}</td>
+            {{- end }}
+            {{- range $s := $stages }}{{ if $s.col }}
+            <td class="is-{{ $s.id }}">{{ range where $in "stage" $s.id }}{{ template "pub-dot" (dict "pub" . "me" $me) }}{{ end }}</td>
+            {{- end }}{{ end }}
+          </tr>
+        {{- end }}
+        </tbody>
+      </table>
+      <p class="record__hint">One mark per article or chapter. Select a mark to read its question.</p>
+    </div>
+  </section>
+
+  <div class="pub-controls">
+    <div class="viewswitch">
+      <button class="filter" data-view-btn="questions" aria-pressed="true">By research area</button>
+      <button class="filter" data-view-btn="list" aria-pressed="false">Academic list</button>
+    </div>
+    <div class="facet" role="group" aria-label="Topic">
+      <span class="facet__name">Topic</span>
+      <button class="filter" data-filter="all" aria-pressed="true">All</button>
+      {{- range $p.themes }}
       <button class="filter" data-filter="{{ .id }}" aria-pressed="false">{{ .label }}</button>
+      {{- end }}
+    </div>
+    <div class="facet" role="group" aria-label="My role">
+      <span class="facet__name">My role</span>
+      <button class="filter" data-facet="role" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter" data-facet="role" data-filter="first" aria-pressed="false">First author</button>
+      <button class="filter" data-facet="role" data-filter="sole" aria-pressed="false">Sole author</button>
+      <button class="filter" data-facet="role" data-filter="contributing" aria-pressed="false">Contributing</button>
+    </div>
+    <div class="facet" role="group" aria-label="Worked with">
+      <span class="facet__name">Worked with</span>
+      <button class="filter" data-facet="group" data-filter="all" aria-pressed="true">All</button>
+      {{- range $p.groups }}
+      <button class="filter" data-facet="group" data-filter="{{ .id }}" aria-pressed="false">{{ .label }}</button>
+      {{- end }}
+    </div>
+  </div>
+
+  {{- $sections := slice -}}
+  {{- if $p.show_under_review }}{{ $sections = $sections | append (dict "head" "Submitted and in review" "items" $p.under_review) }}{{ end -}}
+  {{- if $p.show_in_preparation }}{{ $sections = $sections | append (dict "head" "In preparation" "items" $p.in_preparation) }}{{ end }}
+
+  <div data-view-panel="questions" data-hidden="false">
+    {{- range $t := $p.themes }}
+    {{- $in := where $all "theme" $t.id }}
+    <section class="area" id="{{ $t.id }}" data-group>
+      <header class="area__head">
+        <h2>{{ $t.label }}</h2>
+        <p class="area__does">{{ $t.does }}</p>
+        {{ partial "area-figure.html" (dict "id" $t.id "caption" $t.figure) }}
+      </header>
+      <div>
+        {{- range $s := $stages }}
+        {{- with where $in "stage" $s.id }}
+        <div class="stage stage--{{ $s.id }}" data-group>
+          <h3 class="stage__head">{{ $s.head }}</h3>
+          <ul class="area__papers">
+            {{- range . }}
+            {{ partial "components/pub-card.html" (dict "pub" . "me" $me "groups" $p.groups) }}
+            {{- end }}
+          </ul>
+        </div>
+        {{- end }}
+        {{- end }}
+      </div>
+    </section>
     {{- end }}
   </div>
 
-  <section class="pub-group" data-group>
-    <h2 class="pub-group__head">Peer-reviewed journal articles</h2>
-    <ol class="pub-list">
-      {{- range $arts }}
-        {{ partial "components/publication.html" (dict "pub" . "me" $p.me "kind" "journal" "numbered" true) }}
-      {{- end }}
-    </ol>
-  </section>
+  <div data-view-panel="list" data-hidden="true">
+    <p class="muted">Author order is exactly as published, and <b>bold</b> marks where I appear.</p>
+    <section class="pub-group" data-group>
+      <h2 class="pub-group__head">Peer-reviewed journal articles</h2>
+      <ol class="pub-list">
+        {{- range $arts }}
+        {{ partial "components/publication.html" (dict "pub" . "me" $me "kind" "journal" "numbered" true) }}
+        {{- end }}
+      </ol>
+    </section>
 
-  <section class="pub-group" data-group>
-    <h2 class="pub-group__head">Peer-reviewed book chapters</h2>
-    <ol class="pub-list">
-      {{- range $p.book_chapters }}
-        {{ partial "components/publication.html" (dict "pub" . "me" $p.me "kind" "chapter" "numbered" true) }}
-      {{- end }}
-    </ol>
-  </section>
+    {{- if $p.show_forthcoming }}
+    <section class="pub-group" data-group>
+      <h2 class="pub-group__head">Accepted</h2>
+      <ol class="pub-list pub-list--plain">
+        {{- range $p.forthcoming }}
+        {{ partial "components/publication.html" (dict "pub" . "me" $me "kind" "journal" "numbered" false) }}
+        {{- end }}
+      </ol>
+    </section>
+    {{- end }}
 
-  <section class="pub-group" data-group>
-    <h2 class="pub-group__head">Selected conference presentations</h2>
-    <ol class="pub-list pub-list--plain">
-      {{- range sort $p.conference_presentations "year" "desc" }}
-        {{ partial "components/publication.html" (dict "pub" . "me" $p.me "kind" "conference" "numbered" false) }}
-      {{- end }}
-    </ol>
-  </section>
+    <section class="pub-group" data-group>
+      <h2 class="pub-group__head">Peer-reviewed book chapters</h2>
+      <ol class="pub-list">
+        {{- range $p.book_chapters }}
+        {{ partial "components/publication.html" (dict "pub" . "me" $me "kind" "chapter" "numbered" true) }}
+        {{- end }}
+      </ol>
+    </section>
 
-  {{- if $p.show_forthcoming }}
-  <section class="pub-group" data-group>
-    <h2 class="pub-group__head">Accepted</h2>
-    <ol class="pub-list pub-list--plain">
-      {{- range $p.forthcoming }}
-        {{ partial "components/publication.html" (dict "pub" . "me" $p.me "kind" "journal" "numbered" false) }}
-      {{- end }}
-    </ol>
-  </section>
-  {{- end }}
+    <section class="pub-group" data-group>
+      <h2 class="pub-group__head">Selected conference presentations</h2>
+      <ol class="pub-list pub-list--plain">
+        {{- range sort $p.conference_presentations "year" "desc" }}
+        {{ partial "components/publication.html" (dict "pub" . "me" $me "kind" "conference" "numbered" false) }}
+        {{- end }}
+      </ol>
+    </section>
 
-  {{- if $p.show_under_review }}
-  <section class="pub-group" data-group>
-    <h2 class="pub-group__head">In review</h2>
-    <ol class="pub-list pub-list--plain">
-      {{- range $p.under_review }}
-        {{ partial "components/publication.html" (dict "pub" . "me" $p.me "kind" "journal" "numbered" false) }}
-      {{- end }}
-    </ol>
-  </section>
-  {{- end }}
+    {{- range $sections }}
+    <section class="pub-group" data-group>
+      <h2 class="pub-group__head">{{ .head }}</h2>
+      <ol class="pub-list pub-list--plain">
+        {{- range .items }}
+        {{ partial "components/publication.html" (dict "pub" . "me" $me "kind" "journal" "numbered" false) }}
+        {{- end }}
+      </ol>
+    </section>
+    {{- end }}
+  </div>
 
-  <p class="empty-state" data-empty data-hidden="true">No publications match that filter.</p>
+  <p class="empty-state" data-empty data-hidden="true">No publications match those filters.</p>
+
+  <section class="pub-group" id="data">
+    <h2 class="pub-group__head">Open data and code</h2>
+    <ul class="theme-row__papers">
+      {{- $every := $p.under_review | append $p.in_preparation | append $p.journal_articles }}
+      {{- range $every }}{{ $pub := . }}{{ with .data }}
+      <li>
+        <a href="https://doi.org/{{ .doi }}" target="_blank" rel="noopener">{{ .title }}</a>
+        <span>{{ .kind }}, Zenodo, {{ .year }}. <a class="data-for" data-dot href="#{{ $pub.key }}">Go to the paper</a></span>
+      </li>
+      {{- end }}{{ end }}
+    </ul>
+  </section>
 
   <p class="muted pub-foot">
-    Also on <a href="https://orcid.org/{{ .Site.Params.orcid }}" target="_blank" rel="noopener">ORCID</a>
+    Also on <a href="https://orcid.org/{{ .Site.Params.orcid }}" target="_blank" rel="noopener">ORCID</a>,
+    {{ range where .Site.Data.profiles.profiles "id" "zenodo" }}<a href="{{ .url }}" target="_blank" rel="noopener">Zenodo</a>{{ end }}
     and <a href="https://scholar.google.co.uk/citations?user=9yc3jiIAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>.
   </p>
 </div>
 {{ end }}
+
+{{- define "pub-dot" -}}
+{{- $r := partial "pub-role.html" (dict "pub" .pub "me" .me) -}}
+<a class="dot" href="#{{ .pub.key }}" title="{{ .pub.question }}" data-dot
+   data-theme-key="{{ .pub.theme }}" data-group-key="{{ .pub.group }}"
+   data-role-key="{{ $r.key }}{{ if eq $r.key "sole" }} first{{ end }}">
+  <span class="mark mark--{{ $r.key | default "open" }}" aria-hidden="true"></span>
+  <span class="visually-hidden">{{ $r.label | default "Author order not settled" }}: {{ .pub.question }}</span></a>
+{{- end -}}

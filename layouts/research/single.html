@@ -21,7 +21,28 @@
       </figure>
     {{- end }}
 
+    {{- with .Params.drawing }}
+      <div class="project-drawing">{{ partial "area-figure.html" (dict "id" .) }}</div>
+    {{- end }}
+
     <div class="article__body">{{ .Content }}</div>
+
+    {{- with .Params.papers }}
+      {{- $d := $.Site.Data.publications }}
+      {{- $every := $d.forthcoming | append $d.journal_articles | append $d.book_chapters | append $d.under_review | append $d.in_preparation }}
+      <section class="project-papers">
+        <h2>Papers from this work</h2>
+        <ul class="theme-row__papers">
+          {{- range . }}{{ range where $every "key" . }}
+          <li>
+            <a href="{{ "/publications/" | relURL }}#{{ .key }}">{{ .question }}</a>
+            <span>{{ with or .journal .book }}<em>{{ . }}</em>{{ end }}{{ with .year }}, {{ . }}{{ end }}{{ with .status }} <span class="pub__status">{{ . }}</span>{{ end }}</span>
+            {{- with .data }}<a class="data-for" href="https://doi.org/{{ .doi }}" target="_blank" rel="noopener">{{ .kind }} on Zenodo</a>{{ end }}
+          </li>
+          {{- end }}{{ end }}
+        </ul>
+      </section>
+    {{- end }}
 
     {{- with .Params.videos }}
       <section class="article__videos">

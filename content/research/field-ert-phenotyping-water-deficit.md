@@ -14,6 +14,9 @@ methods:
 summary: Multi-season ERT field campaign across 6 grassland species under controlled
   water deficit. Successfully discriminated species by their electrical-hydraulic
   fingerprints. Published in Plant and Soil, 2020.
+drawing: geophysics
+approach: [measure, simulate]
+papers: [pls-2020-ert-water-deficit]
 ---
 
 **Research Question:** Can ERT discriminate between plant species in real field conditions?

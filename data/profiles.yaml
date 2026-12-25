@@ -1,7 +1,7 @@
 # External profiles — one definition, reused by the header, the footer and the
 # "Elsewhere on the internet" section. `tier` controls prominence:
 #   scholarly : shown beside the name and in the footer (Scholar, ORCID, GitHub, LinkedIn)
-#   creative  : Compute Stories, Shutterstock, writing
+#   creative  : Compute Stories, Shutterstock, Zenodo; also in the footer
 #   playful   : the rest of the digital universe, shown only in the Easter-egg section
 profiles:
   - id: scholar
@@ -41,6 +41,13 @@ profiles:
     icon: "images/shutterstock.png"
     tier: creative
     note: "Photography portfolio"
+
+  - id: zenodo
+    label: "Zenodo"
+    url: "https://zenodo.org/search?q=creators.orcid%3A%220000-0002-0071-5167%22%20OR%20creators.name%3A%22Rao%2C%20Sathyanarayan%22"
+    icon: "images/zenodo.svg"
+    tier: creative
+    note: "Open data and code"
 
   - id: matlab
     label: "MATLAB Central"

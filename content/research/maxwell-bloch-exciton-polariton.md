@@ -15,6 +15,7 @@ summary: FORTRAN solver for exciton-polariton propagation in semiconductors usin
   coupled Maxwell-Bloch equations, with 4th-order Runge-Kutta temporal integration.
 figure: images/bloch2level.jpg
 figure_alt: Maxwell-Bloch equations for a two-level excitonic system
+approach: [simulate]
 ---
 
 **Research Project:** Numerical modeling of light propagation in semiconductor optical systems using coupled Maxwell-Bloch equations.

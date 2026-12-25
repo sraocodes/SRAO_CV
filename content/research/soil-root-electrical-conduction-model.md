@@ -17,6 +17,8 @@ summary: First mechanistic model to couple root water uptake (R-SWMS) with 3D el
 figure: images/currentlines.png
 figure_alt: Current lines through the soil-root continuum, with the L-curve used to
   choose the regularisation parameter
+approach: [simulate]
+papers: [vzj-2019-maize-roots]
 ---
 
 **Research Question:** Can we build a mechanistic model incorporating BOTH root architecture and water dynamics?

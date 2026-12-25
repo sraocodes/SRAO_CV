@@ -1,0 +1,88 @@
+// ---------------------------------------------------------------------------
+// About: photographs, riding, and the photo viewer.
+// ---------------------------------------------------------------------------
+.photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+
+  @media (min-width: 52rem) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+// Five squares: one double-size and four small make a full rectangle.
+.photos--lead {
+  .photos__item:first-of-type { grid-column: span 2; grid-row: span 2; }
+  @media (min-width: 52rem) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.photos__item {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius);
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+  &:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+}
+.photos__cap {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: var(--s-6) var(--s-3) var(--s-3);
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+  color: #fff;
+  font-size: var(--t-xs);
+  line-height: 1.35;
+}
+
+.viewer {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: var(--s-4);
+  border: 0;
+  background: #101113;
+  color: #f3f1ec;
+
+  &[open] { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s-3); }
+  figure { margin: 0; text-align: center; min-width: 0; }
+  img { max-width: 100%; max-height: calc(100dvh - 8rem); object-fit: contain; margin: 0 auto; }
+  figcaption { margin-top: var(--s-3); font-size: var(--t-sm); color: #c9c6bd; b { display: block; color: #fff; } }
+}
+.viewer__btn {
+  width: 2.75rem; height: 2.75rem;
+  border: 1px solid #55585e; border-radius: 50%;
+  background: #1c1e21; color: #fff;
+  font-size: 1.2rem; line-height: 1;
+  cursor: pointer;
+  &:hover { background: #33363b; }
+}
+.viewer__close { position: absolute; top: var(--s-4); right: var(--s-4); z-index: 1; }
+
+.riding, .elsewhere {
+  display: grid;
+  gap: var(--s-6);
+  align-items: start;
+  @media (min-width: 60rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-8); }
+}
+
+.stopping {
+  margin: 0;
+  padding: var(--s-5);
+  background: var(--bg-sunken);
+  border-radius: var(--radius-lg);
+
+  h3 { font-size: var(--t-lg); margin-bottom: var(--s-1); }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--s-3) var(--s-4); align-items: center; margin: 0 0 var(--s-4); font-size: var(--t-sm); }
+  dt span { display: block; font-size: var(--t-xs); font-weight: 400; color: var(--muted); }
+  dt.is-mine { font-weight: 600; }
+  dd { margin: 0; display: grid; grid-template-columns: 1fr 2.2rem; gap: var(--s-3); align-items: center; }
+  .is-react { background: var(--rule-strong); }
+  .is-brake { background: var(--accent); }
+  figcaption { font-size: var(--t-sm); color: var(--ink-soft); }
+}
+.stopping__note { font-size: var(--t-sm); color: var(--muted); margin-bottom: var(--s-4); }
+.stopping__track { display: flex; height: 1.5rem; i { display: block; height: 100%; } }
+.stopping__key { display: inline-flex; align-items: center; gap: var(--s-2); margin-right: var(--s-4); i { width: 0.8rem; height: 0.8rem; border-radius: 2px; } }
+.stopping__basis { display: block; margin-top: var(--s-3); font-size: var(--t-xs); color: var(--muted); }
+
+// The Work section already has the section's own padding.
+#work { padding-block: var(--s-6); .about-grid { padding-block: 0; } }
+
+.photos--pair { @media (min-width: 52rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.riding { margin-bottom: var(--s-6); }

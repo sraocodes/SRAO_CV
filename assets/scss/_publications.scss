@@ -1,0 +1,234 @@
+// ---------------------------------------------------------------------------
+// Publications page: authorship record, facets, question-and-answer cards.
+// ---------------------------------------------------------------------------
+
+// --- Authorship marks ------------------------------------------------------
+// Shape carries the meaning, not colour: ringed = sole, solid = first,
+// hollow = contributing.
+.mark {
+  display: inline-block;
+  flex: none;
+  width: 0.85rem; height: 0.85rem;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--accent);
+}
+.mark--sole { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+.mark--contributing { background: transparent; }
+.mark--open { background: transparent; border-style: dotted; }
+
+// --- Good news -------------------------------------------------------------
+.news {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-4);
+  margin-bottom: var(--s-7);
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--radius-lg);
+  background: var(--accent-wash);
+
+  b { color: var(--accent); }
+  a { font-family: var(--font-display); font-size: var(--t-lg); font-weight: 600; color: var(--ink); }
+  span { font-size: var(--t-sm); color: var(--ink-soft); }
+}
+
+// --- Record ----------------------------------------------------------------
+.record {
+  display: grid;
+  gap: var(--s-6);
+  margin-bottom: var(--s-7);
+
+  @media (min-width: 56rem) { grid-template-columns: 17rem 1fr; gap: var(--s-8); }
+}
+
+.record__big {
+  font-family: var(--font-display);
+  font-size: var(--t-3xl);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+  margin-bottom: var(--s-2);
+}
+.record__cap { font-size: var(--t-sm); color: var(--ink-soft); }
+
+.record__key {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: var(--t-sm);
+  color: var(--ink-soft);
+
+  li { display: flex; align-items: center; gap: var(--s-3); padding-left: 4px; }
+  b  { margin-left: auto; color: var(--ink); font-variant-numeric: tabular-nums; }
+}
+
+.record__cites {
+  margin: var(--s-4) 0 0;
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--rule);
+  font-size: var(--t-sm);
+  color: var(--muted);
+  b { color: var(--ink); }
+}
+
+.record__chart .pub-group__head { border-bottom: 0; margin-bottom: 0; }
+.record__hint { margin-top: var(--s-3); font-size: var(--t-sm); color: var(--muted); }
+
+// Reads left to right as time: published years, then what is with journals now,
+// then what is still being written. The later columns sit on a tint.
+.dots {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-sm);
+
+  th, td { padding: var(--s-3) var(--s-1); text-align: center; }
+  tbody th, tbody td { border-top: 1px solid var(--rule); }
+  thead th { font-size: var(--t-xs); font-weight: 400; color: var(--muted); padding-block: var(--s-2); }
+  .dots__era th { font-weight: 600; color: var(--ink); border-bottom: 2px solid var(--rule-strong); }
+  .dots__era .is-now { border-bottom-color: var(--accent); }
+  .dots__era .is-next { border-bottom-color: var(--ember); }
+  .is-accepted { background: var(--accent-wash); }
+  .is-submitted, .is-preparation { background: var(--bg-sunken); }
+
+  tbody th {
+    text-align: left;
+    font-weight: 600;
+    line-height: 1.35;
+    padding-right: var(--s-3);
+    a { color: var(--ink); text-decoration: none; &:hover { color: var(--accent); text-decoration: underline; } }
+  }
+
+  // On a phone the area name takes its own line above its marks.
+  @media (max-width: 45.99rem) {
+    display: block;
+    thead, tbody { display: block; }
+    tr { display: grid; grid-template-columns: repeat(var(--years), 1fr) repeat(3, 1.65fr); }
+    thead td { display: none; }
+    thead th { padding-inline: 0; font-size: 0.64rem; }
+    .dots__era th:nth-child(2) { grid-column: span var(--years); }
+    .dots__era .is-now { grid-column: span 2; }
+    tbody th { grid-column: 1 / -1; padding-bottom: 0; }
+    tbody td { border-top: 0; min-height: 2.75rem; padding-inline: 0; }
+  }
+}
+
+.dot {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem; height: 1.75rem;
+  border-radius: 50%;
+  transition: opacity var(--dur) var(--ease), background var(--dur) var(--ease);
+
+  &:hover { background: var(--accent-wash); }
+  &[data-dim="true"] { opacity: 0.18; }
+}
+
+// --- Facets ----------------------------------------------------------------
+.pub-controls { margin-bottom: var(--s-7); }
+
+.facet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  margin-bottom: var(--s-3);
+}
+.facet__name {
+  font-size: var(--t-sm);
+  color: var(--muted);
+  width: 100%;
+  @media (min-width: 46rem) { width: 6.5rem; }
+}
+
+// --- Research areas ---------------------------------------------------------
+.area {
+  display: grid;
+  gap: var(--s-6);
+  padding-block: var(--s-7);
+  border-top: 1px solid var(--rule-strong);
+
+  @media (min-width: 56rem) { grid-template-columns: 19rem 1fr; gap: var(--s-8); }
+}
+
+.area__head {
+  @media (min-width: 56rem) { position: sticky; top: 5.5rem; align-self: start; }
+  h2 { font-size: var(--t-xl); margin-bottom: var(--s-3); }
+}
+.area__does { color: var(--ink-soft); }
+
+.area__fig {
+  margin: 0;
+  max-width: 22rem;
+
+  svg {
+    width: 100%;
+    background: var(--bg-sunken);
+    border-radius: var(--radius-lg);
+    padding: var(--s-3);
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  text { fill: var(--muted); font-family: var(--font-sans); font-size: 12px; text-anchor: middle; }
+  figcaption { font-size: var(--t-sm); color: var(--muted); margin-top: var(--s-2); }
+
+  .f-line     { stroke: var(--muted); stroke-width: 1.5; }
+  .f-ink-line { stroke: var(--ink); stroke-width: 2.5; }
+  .f-ink      { fill: var(--ink); }
+  .f-acc      { stroke: var(--accent); }
+  .f-dash     { stroke-dasharray: 4 5; }
+  .f-soil     { fill: var(--rule-strong); }
+  .f-wet      { fill: var(--accent); }
+  .f-plant    { stroke: var(--oa); stroke-width: 2.5; }
+  .f-root     { stroke: var(--ember); stroke-width: 2; }
+  .f-fill     { fill: var(--accent); stroke: var(--accent); stroke-width: 2; }
+  .f-open     { stroke: var(--accent); stroke-width: 2; }
+  .f-dots     { fill: var(--ember); }
+}
+
+.stage + .stage { margin-top: var(--s-6); }
+.stage__head {
+  font-family: var(--font-sans);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--muted);
+  padding-bottom: var(--s-2);
+  margin-bottom: var(--s-4);
+  border-bottom: 2px solid var(--rule-strong);
+}
+.stage--accepted .stage__head { color: var(--accent); border-color: var(--accent); }
+.stage--preparation .stage__head { color: var(--ember); border-color: var(--ember); }
+
+.area__papers { list-style: none; padding: 0; margin: 0; }
+
+.qa {
+  margin: 0;
+  padding: var(--s-5) 0;
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 5rem;
+
+  &:first-child { padding-top: 0; }
+  &:last-child  { border-bottom: 0; }
+  &:target .qa__q { color: var(--accent); }
+}
+.qa__q { font-size: var(--t-xl); margin-bottom: var(--s-2); }
+.qa__a { color: var(--ink-soft); max-width: var(--measure); margin-bottom: var(--s-3); }
+.qa__title { font-size: var(--t-sm); line-height: 1.45; color: var(--ink-soft); margin-bottom: var(--s-2); }
+
+.qa__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-4);
+  margin: 0;
+  font-size: var(--t-xs);
+  color: var(--muted);
+  .pub__status { margin-left: 0; }
+}
+.qa__role { display: inline-flex; align-items: center; gap: var(--s-2); color: var(--ink); font-weight: 600; }
+.qa__role .mark--sole { margin-inline: 4px; }
+
+// Links from a dataset back to its paper, and from a project to its data.
+.theme-row__papers a.data-for { display: inline; color: var(--accent); font-weight: 400; text-decoration: underline; }

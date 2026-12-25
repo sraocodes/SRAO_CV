@@ -1,0 +1,29 @@
+{{/* One finding, drawn. Context: dict "r" <result> "pubs" <publications data> */}}
+{{- $r := .r -}}
+{{- $all := .pubs.forthcoming | append .pubs.journal_articles -}}
+<figure class="result">
+  <h3 class="result__title">{{ $r.title }}</h3>
+  <p class="result__note">{{ $r.note }}</p>
+  {{- with $r.image }}
+  <img src="{{ . | relURL }}" alt="{{ $r.alt }}" loading="lazy" decoding="async">
+  {{- end }}
+  {{- with $r.bars }}
+  {{- $span := sub (float $r.max) (float $r.min) }}
+  {{- $zero := mul 100.0 (div (sub 0.0 (float $r.min)) $span) }}
+  <dl class="result__bars">
+    {{- range . }}
+    <dt>{{ .label }}</dt>
+    <dd>
+      <span class="result__track" style="--zero: {{ printf "%.2f" $zero }}%">
+        <span class="result__bar{{ if lt .from 0 }} is-loss{{ end }}" style="left: {{ printf "%.2f" (mul 100.0 (div (sub (float .from) (float $r.min)) $span)) }}%; width: {{ printf "%.2f" (mul 100.0 (div (sub (float .to) (float .from)) $span)) }}%"></span>
+      </span>
+      <b>{{ .show }}</b>
+    </dd>
+    {{- end }}
+  </dl>
+  {{- end }}
+  <figcaption>
+    {{ $r.reading }}
+    {{- range where $all "key" $r.paper }} <a href="{{ "/publications/" | relURL }}#{{ .key }}">{{ .journal }}, {{ .year }}</a>{{ end }}
+  </figcaption>
+</figure>

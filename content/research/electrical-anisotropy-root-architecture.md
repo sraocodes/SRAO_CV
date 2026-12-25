@@ -16,6 +16,8 @@ summary: Demonstrated that electrical anisotropy encodes root architecture — s
   mechanistic proof of 3D structural information in geoelectrical data.
 figure: images/aniso.png
 figure_alt: Directional conductivity structure of a simulated root system
+approach: [simulate, learn]
+papers: [egu-2019-anisotropy]
 ---
 
 **Research Question:** Does electrical anisotropy contain information about root architecture?

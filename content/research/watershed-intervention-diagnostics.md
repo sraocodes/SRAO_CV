@@ -14,6 +14,9 @@ methods:
 summary: Sentinel-1-based diagnostic evaluating whether watershed interventions produce
   a measurable dry-season surface moisture advantage over untreated neighbouring land,
   applied across multiple watersheds in North Karnataka over two successive dry seasons.
+drawing: remote-sensing
+approach: [satellite, learn]
+papers: [soisec-2026-sentinel1-watershed]
 ---
 
 **Context:** Satellite-based diagnostic evaluating whether watershed interventions produce a measurable dry-season surface moisture advantage over untreated neighbouring land.

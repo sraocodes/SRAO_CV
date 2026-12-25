@@ -1,23 +1,33 @@
----
-source_note: Migrated from the former content/photodiary.md front matter.
+# Photographs, shown on the About page and at /archive/photography/. To add one, put a
+# JPEG (longest side about 1600 px, location data removed) in static/images/photos/
+# and add an entry here. The first five appear on About; the first is drawn largest.
 photos:
 - file: images/photos/photo1.jpg
-  caption: Bird view of Cologne City
-  taken: 1/9/2024 2:17 PM
-  details: I captured this on a nice afternoon in Cologne city from a cable car.
+  caption: Bird's-eye view of Cologne
+  details: Taken from a cable car on a nice afternoon.
+  when: September 2024
 - file: images/photos/photo2.jpg
-  caption: Male Lion at Cologne Zoo
-  taken: 29/9/2024 4:17PM
-  details: I captured this Lion photo at Cologne Zoo
+  caption: Male lion, Cologne Zoo
+  when: September 2024
 - file: images/photos/photo3.jpg
-  caption: Little Diesel Locomotive
-  taken: 7/9/2024 11:25AM
-  details: Thomas the tank at Duren, Germany
+  caption: Little diesel locomotive
+  details: Thomas the Tank Engine, at Düren, Germany.
+  when: September 2024
 - file: images/photos/photo4.jpg
-  caption: MIT like dome but its Cologne Train Station
-  taken: 7/9/2024 11:25AM
-  details: Cologne Messe/Deutz train station
+  caption: MIT-like dome, but it's a Cologne train station
+  details: Köln Messe/Deutz.
+  when: September 2024
 - file: images/photos/photo5.jpg
-  caption: Stunning blue flowers at UAS Campus, Bengaluru
-  taken: 10/11/2025 09:25AM
-  details: University of Agricultural Sciences, Bengaluru
+  caption: Stunning blue flowers
+  details: University of Agricultural Sciences campus, Bengaluru.
+  when: November 2025
+
+# The two motorcycles, shown beside the riding text on the About page. Cover the
+# number plate before adding any photograph here.
+bikes:
+- file: images/photos/ktm-390-adventure.jpg
+  caption: KTM 390 Adventure
+  details: For the long rides I hope to do.
+- file: images/photos/tvs-ronin.jpg
+  caption: TVS Ronin
+  details: For the city.

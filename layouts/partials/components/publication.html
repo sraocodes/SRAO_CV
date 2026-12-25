@@ -7,9 +7,11 @@
 {{- $kind := .kind | default "journal" -}}
 {{- $numbered := .numbered | default false -}}
 {{- $venue := or $p.journal $p.book $p.venue "" -}}
-{{- $search := printf "%s %s %s %s" $p.title (delimit $p.authors " ") $venue (string $p.year) -}}
+{{- $search := printf "%s %s %s %v" $p.title (delimit ($p.authors | default slice) " ") $venue ($p.year | default "") -}}
+{{- $role := (partial "pub-role.html" (dict "pub" $p "me" $me)).key -}}
 <li class="pub{{ if not $numbered }} pub--plain{{ end }}" data-item
-    data-theme-key="{{ $p.theme | default "" }}" data-search="{{ $search }}" data-hidden="false">
+    data-theme-key="{{ $p.theme | default "" }}" data-group-key="{{ $p.group | default "" }}"
+    data-role-key="{{ $role }}{{ if eq $role "sole" }} first{{ end }}" data-search="{{ $search }}" data-hidden="false">
   {{- if $numbered }}<div class="pub__num" aria-hidden="true"></div>{{ end }}
   <div class="pub__main">
     <h3 class="pub__title">
@@ -22,23 +24,25 @@
         {{- if $i }}, {{ end -}}
         {{- if eq $a $me }}<b>{{ $a }}</b>{{ else }}{{ $a }}{{ end -}}
       {{- end -}}
+      {{- with $p.credit }}{{ . }}{{ end -}}
       {{- with $p.year }} ({{ . }}){{ end -}}
     </p>
 
     <p class="pub__venue">
       {{- if eq $kind "chapter" -}}
         In {{ with $p.editors }}{{ delimit . ", " }} (Eds.), {{ end }}<em>{{ $p.book }}</em>
+        {{- with $p.chapter }}, chapter {{ . }}{{ end }}
         {{- with $p.pages }} (pp. {{ . }}){{ end }}{{ with $p.publisher }}. {{ . }}{{ end }}.
       {{- else if eq $kind "conference" -}}
         {{ with $p.kind }}{{ . }}. {{ end }}{{ $p.venue }}{{ with $p.proceedings }}. <em>{{ . }}</em>{{ end }}.
       {{- else -}}
-        <em>{{ $p.journal }}</em>
-        {{- with $p.volume }}, {{ . }}{{ end }}{{ with $p.issue }}({{ . }}){{ end }}{{ with $p.pages }}, {{ . }}{{ end }}.
+        {{- with $p.journal }}<em>{{ . }}</em>{{ end }}
+        {{- with $p.volume }}, {{ . }}{{ end }}{{ with $p.issue }}({{ . }}){{ end }}{{ with $p.pages }}, {{ . }}{{ end }}{{ if $p.journal }}.{{ end }}
       {{- end -}}
       {{- with $p.status }} <span class="pub__status">{{ . }}</span>{{ end }}
     </p>
 
-    {{- if or $p.doi $p.open_access }}
+    {{- if or $p.doi $p.open_access $p.data }}
     <div class="pub__links">
       {{- with $p.doi }}
       <a class="pub__doi" href="https://doi.org/{{ . }}" target="_blank" rel="noopener">
@@ -49,6 +53,9 @@
         <span class="tag tag--oa"{{ with $p.license }} title="{{ . }}"{{ end }}>
           Open access{{ with $p.license }} <span class="tag__lic">{{ . }}</span>{{ end }}
         </span>
+      {{- end }}
+      {{- with $p.data }}
+      <a class="pub__doi" href="https://doi.org/{{ .doi }}" target="_blank" rel="noopener">{{ .kind }}</a>
       {{- end }}
     </div>
     {{- end }}

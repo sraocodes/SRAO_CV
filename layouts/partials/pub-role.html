@@ -1,0 +1,14 @@
+{{/* Authorship role, derived from author order so it can never drift from the data.
+     Context: dict "pub" <entry> "me" <author string>
+     Returns: dict "key" sole|first|contributing|"" "label" <badge text> */}}
+{{- $me := .me -}}
+{{- $authors := .pub.authors | default slice -}}
+{{- $n := len $authors -}}
+{{- $pos := 0 -}}
+{{- range $i, $a := $authors }}{{ if eq $a $me }}{{ $pos = add $i 1 }}{{ end }}{{ end -}}
+{{- $r := dict "key" "" "label" "" -}}
+{{- if and (eq $pos 1) (eq $n 1) -}}{{- $r = dict "key" "sole" "label" "Sole author" -}}
+{{- else if eq $pos 1 -}}{{- $r = dict "key" "first" "label" "First author" -}}
+{{- else if gt $pos 1 -}}{{- $r = dict "key" "contributing" "label" (printf "Contributing author, %s of %d" (humanize $pos) $n) -}}
+{{- end -}}
+{{- return $r -}}

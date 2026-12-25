@@ -17,6 +17,8 @@ software: true
 videos:
 - title: Running CPlantBox with Docker
   id: UN6D1_cXeT8
+drawing: digital-twins
+approach: [build]
 ---
 
 **Purpose:** Created containerized environments for plant modeling frameworks, dramatically improving accessibility and reproducibility.

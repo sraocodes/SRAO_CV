@@ -1,0 +1,16 @@
+{{/* Photographs that open large, with previous and next. Without JavaScript each
+     links to its image file. Context: dict "photos" <list> "lead" true (first one large), "pair" true (two side by side) */}}
+<div class="photos{{ if .lead }} photos--lead{{ end }}{{ if .pair }} photos--pair{{ end }}" data-gallery>
+  {{- range .photos }}
+  <a class="photos__item" href="{{ .file | relURL }}" data-caption="{{ .caption }}" data-details="{{ .details }}" data-when="{{ .when }}">
+    <img src="{{ .file | relURL }}" alt="{{ .caption }}" loading="lazy" decoding="async">
+    <span class="photos__cap">{{ .caption }}</span>
+  </a>
+  {{- end }}
+  <dialog class="viewer" aria-label="Photograph">
+    <button class="viewer__btn viewer__close" type="button" data-close aria-label="Close">&times;</button>
+    <button class="viewer__btn viewer__prev" type="button" data-prev aria-label="Previous photograph">&larr;</button>
+    <figure><img alt=""><figcaption><b></b><span></span></figcaption></figure>
+    <button class="viewer__btn viewer__next" type="button" data-next aria-label="Next photograph">&rarr;</button>
+  </dialog>
+</div>

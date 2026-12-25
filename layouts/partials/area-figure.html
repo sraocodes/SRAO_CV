@@ -1,0 +1,65 @@
+{{/* Small explanatory drawing for one research area. Context: dict "id" "caption" */}}
+<figure class="area__fig">
+<svg viewBox="0 0 300 190" aria-hidden="true" focusable="false">
+{{- if eq .id "remote-sensing" }}
+  <rect x="140" y="14" width="20" height="16" class="f-ink"/><path d="M112 17h24v10h-24zM164 17h24v10h-24z" class="f-line"/>
+  <path d="M143 36L78 136M157 36L222 136" class="f-line f-dash"/>
+  <path d="M66 132L112 62" class="f-acc" stroke-width="1.5"/><path d="M234 132L188 62" class="f-acc" stroke-width="6"/>
+  <path d="M20 142h122v14H20z" class="f-soil"/><path d="M158 142h122v14H158z" class="f-wet"/>
+  <text x="81" y="176">dry soil</text><text x="219" y="176">wet soil</text>
+{{- else if eq .id "geophysics" }}
+  <path d="M10 56h280" class="f-line"/>
+  <path d="M60 56C80 110 220 110 240 56M60 56C50 165 250 165 240 56M60 56C100 78 200 78 240 56" class="f-acc" stroke-width="1.5"/>
+  <path d="M60 36v28M240 36v28" class="f-ink-line"/>
+  <path d="M150 56V20M150 34C138 32 132 24 130 16M150 28C162 26 168 18 170 10" class="f-plant"/>
+  <path d="M150 56V148M150 72C136 84 130 100 124 122M150 82C164 94 172 108 176 128M150 104C142 116 140 128 138 142M150 112C158 122 160 132 162 144" class="f-root"/>
+  <text x="60" y="28">in</text><text x="240" y="28">out</text><text x="150" y="180">current through soil and roots</text>
+{{- else if eq .id "digital-twins" }}
+  <path d="M20 140h90" class="f-line"/><path d="M190 140h90" class="f-line f-dash"/>
+  <path d="M65 140V72M65 112C46 108 38 94 36 80M65 98C84 94 92 80 94 66M65 140C58 150 54 156 52 164M65 140C72 150 76 156 78 164" class="f-plant"/>
+  <path d="M235 140V72M235 112C216 108 208 94 206 80M235 98C254 94 262 80 264 66M235 140C228 150 224 156 222 164M235 140C242 150 246 156 248 164" class="f-acc f-dash" stroke-width="2.5"/>
+  <path d="M112 52C134 34 166 34 186 50M186 50l-11-2M186 50l-4-10" class="f-acc" stroke-width="2"/>
+  <path d="M188 104C166 122 134 122 114 106M114 106l11 1M114 106l5 10" class="f-acc" stroke-width="2"/>
+  <text x="150" y="28">data</text><text x="150" y="136">decisions</text><text x="65" y="184">field</text><text x="235" y="184">model</text>
+{{- else if eq .id "scientific-ai" }}
+  <circle cx="70" cy="42" r="7" class="f-fill"/><circle cx="70" cy="70" r="7" class="f-fill"/><circle cx="70" cy="98" r="7" class="f-fill"/><circle cx="70" cy="126" r="7" class="f-fill"/><circle cx="70" cy="154" r="7" class="f-open"/><circle cx="102" cy="42" r="7" class="f-fill"/><circle cx="102" cy="70" r="7" class="f-fill"/><circle cx="102" cy="98" r="7" class="f-fill"/><circle cx="102" cy="126" r="7" class="f-fill"/><circle cx="102" cy="154" r="7" class="f-open"/><circle cx="134" cy="42" r="7" class="f-fill"/><circle cx="134" cy="70" r="7" class="f-fill"/><circle cx="134" cy="98" r="7" class="f-fill"/><circle cx="134" cy="126" r="7" class="f-fill"/><circle cx="134" cy="154" r="7" class="f-open"/><circle cx="166" cy="42" r="7" class="f-fill"/><circle cx="166" cy="70" r="7" class="f-fill"/><circle cx="166" cy="98" r="7" class="f-fill"/><circle cx="166" cy="126" r="7" class="f-fill"/><circle cx="166" cy="154" r="7" class="f-open"/><circle cx="198" cy="42" r="7" class="f-fill"/><circle cx="198" cy="70" r="7" class="f-fill"/><circle cx="198" cy="98" r="7" class="f-fill"/><circle cx="198" cy="126" r="7" class="f-fill"/><circle cx="198" cy="154" r="7" class="f-open"/><circle cx="230" cy="42" r="7" class="f-open"/><circle cx="230" cy="70" r="7" class="f-open"/><circle cx="230" cy="98" r="7" class="f-open"/><circle cx="230" cy="126" r="7" class="f-open"/><circle cx="230" cy="154" r="7" class="f-open"/><circle cx="262" cy="42" r="7" class="f-open"/><circle cx="262" cy="70" r="7" class="f-open"/><circle cx="262" cy="98" r="7" class="f-open"/><circle cx="262" cy="126" r="7" class="f-open"/><circle cx="262" cy="154" r="7" class="f-open"/>
+  <text x="134" y="22">seen</text><text x="246" y="22">hidden</text>
+  <text x="150" y="182">dates</text><text x="28" y="102" transform="rotate(-90 28 98)">fields</text>
+{{- else if eq .id "plasma-physics" }}
+  <path d="M96 78C150 76 200 52 270 18M96 88C160 88 210 76 280 56M96 102C160 102 210 114 280 134M96 112C150 114 200 138 270 172" class="f-line"/>
+  <path d="M100 82C150 80 196 62 250 36M100 108C150 110 196 128 250 154" class="f-acc" stroke-width="5"/>
+  <path d="M24 66h72v58H24z" class="f-ink-line"/>
+  <g class="f-dots"><circle cx="38" cy="80" r="3"/><circle cx="54" cy="94" r="3"/><circle cx="40" cy="108" r="3"/><circle cx="70" cy="82" r="3"/><circle cx="74" cy="106" r="3"/><circle cx="88" cy="95" r="3"/><circle cx="116" cy="95" r="3"/><circle cx="144" cy="88" r="3"/><circle cx="158" cy="103" r="3"/><circle cx="190" cy="92" r="3"/><circle cx="226" cy="100" r="3"/></g>
+  <text x="60" y="144">source</text><text x="262" y="100">plume</text>
+{{- else if eq .id "radar" }}
+  <path d="M10 40h280" class="f-line"/>
+  <path d="M100 40V16M100 28C92 26 88 20 87 14M100 24C108 22 112 16 113 10M200 40V16M200 28C192 26 188 20 187 14M200 24C208 22 212 16 213 10" class="f-plant"/>
+  <ellipse cx="150" cy="106" rx="84" ry="28" class="f-line f-dash"/>
+  <path d="M82 106H214M214 106l-10-5M214 106l-10 5" class="f-acc" stroke-width="2"/>
+  <circle cx="68" cy="106" r="11" class="f-ink-line"/><circle cx="232" cy="106" r="11" class="f-ink-line"/>
+  <text x="68" y="140">send</text><text x="232" y="140">receive</text><text x="150" y="172">tubes seen end-on; the pulse senses a region</text>
+{{- else if eq .id "uptake" }}
+  <path d="M40 58h220v36H40z" class="f-soil"/><path d="M40 98h220v36H40z" class="f-wet" opacity="0.35"/>
+  <path d="M10 56h280" class="f-line"/>
+  <path d="M150 56V16M150 34C136 32 130 24 128 14M150 28C164 26 170 18 172 8" class="f-plant"/>
+  <path d="M150 56V130M150 66C132 72 116 78 102 84M150 66C168 72 184 78 198 84M150 100C134 106 120 114 108 124M150 100C166 106 180 114 192 124" class="f-root"/>
+  <text x="66" y="80">dry</text><text x="66" y="120">wet</text><text x="236" y="80">?</text><text x="236" y="120">?</text><text x="150" y="166">water taken from each layer</text>
+{{- else if eq .id "profiles" }}
+  <path d="M70 26V146M70 26H250" class="f-line"/>
+  <path d="M230 26C150 50 96 90 70 146" class="f-root"/>
+  <path d="M110 26C190 64 190 104 70 146" class="f-acc f-dash" stroke-width="3"/>
+  <text x="160" y="18">more roots →</text><text x="44" y="90">depth</text><text x="160" y="172">same total, spread differently</text>
+{{- else if eq .id "transfer" }}
+  <path d="M24 50L70 30L116 48L124 104L78 132L28 112zM54 38L62 122M92 40L96 120M26 80L120 76" class="f-acc" stroke-width="2"/>
+  <path d="M182 46L232 32L276 58L270 112L220 134L178 104zM214 38L208 124M246 42L248 124M180 76L274 84" class="f-line f-dash"/>
+  <path d="M130 80H170M170 80l-10-5M170 80l-10 5" class="f-ink-line"/>
+  <text x="74" y="160">planned watershed</text><text x="228" y="160">the next one</text><text x="150" y="68">rule</text>
+{{- else if eq .id "probes" }}
+  <path d="M20 44h260" class="f-line"/><path d="M150 44V150" class="f-ink-line"/>
+  <path d="M150 58H190M150 80H190M150 140H190" class="f-acc" stroke-width="5"/>
+  <path d="M60 10L54 32M84 6L78 28M108 12L102 34" class="f-acc" stroke-width="2"/>
+  <text x="220" y="62">5 cm</text><text x="220" y="84">15 cm</text><text x="220" y="144">50 cm</text><text x="150" y="178">read every 15 minutes</text>
+{{- end }}
+</svg>
+{{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

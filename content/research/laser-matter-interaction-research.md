@@ -15,6 +15,7 @@ summary: Experimental study of laser-induced photodegradation of Rhodamine 6G â€
   operations, AFM, and high-value laser systems. GPA 4.0/4.0.
 figure: images/afm.png
 figure_alt: Atomic force microscopy of biomolecule deposition patterns
+approach: [measure]
 ---
 
 **Scope:** Investigated laser-induced photodegradation of dye molecules (Rhodamine 6G).

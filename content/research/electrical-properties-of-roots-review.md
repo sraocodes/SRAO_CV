@@ -12,8 +12,11 @@ methods:
 - Root Measurements
 - Electrical Spectroscopy
 summary: Comprehensive synthesis of geoelectrical methods for soil-root studies, with
-  original lab measurements of root electrical properties. 71 citations in Vadose
+  original lab measurements of root electrical properties. 106 citations in Vadose
   Zone Journal — the most-cited paper of the PhD.
+drawing: geophysics
+approach: [measure]
+papers: [vzj-2020-review]
 ---
 
 **Scope:** State-of-the-art in geoelectrical methods for soil-root studies.

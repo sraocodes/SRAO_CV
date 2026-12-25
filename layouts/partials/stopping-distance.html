@@ -1,0 +1,24 @@
+{{/* Stopping distance = distance covered while reacting + braking distance.
+     d = v t + v^2 / (2 a), with t and a as stated in the caption. */}}
+{{- $t := 1.5 }}{{ $a := 6.0 }}{{ $max := 110.0 -}}
+<figure class="stopping">
+  <h3>Why speed matters</h3>
+  <p class="stopping__note">Distance to stop, in metres</p>
+  <dl>
+    {{- range $kmh := slice 30 50 75 100 }}
+    {{- $v := div (float $kmh) 3.6 }}
+    {{- $react := mul $v $t }}
+    {{- $brake := div (mul $v $v) (mul 2.0 $a) }}
+    <dt{{ if eq $kmh 75 }} class="is-mine"{{ end }}>{{ $kmh }} km/h{{ if eq $kmh 75 }}<span>my limit</span>{{ end }}</dt>
+    <dd>
+      <span class="stopping__track"><i class="is-react" style="width: {{ printf "%.1f" (mul 100.0 (div $react $max)) }}%"></i><i class="is-brake" style="width: {{ printf "%.1f" (mul 100.0 (div $brake $max)) }}%"></i></span>
+      <b>{{ math.Round (add $react $brake) }}</b>
+    </dd>
+    {{- end }}
+  </dl>
+  <figcaption>
+    <span class="stopping__key"><i class="is-react"></i>before the brakes bite</span>
+    <span class="stopping__key"><i class="is-brake"></i>braking</span>
+    <span class="stopping__basis">My estimate for a dry road: 1.5 seconds to react, then steady braking at 6 m/s². Wet roads need more.</span>
+  </figcaption>
+</figure>
