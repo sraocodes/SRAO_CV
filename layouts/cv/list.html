@@ -8,8 +8,8 @@
       Computational scientist, {{ partial "years.html" (dict "Site" .Site "kind" "research") }} years of research across plasma physics,
       optoelectronics, geoelectrical sensing, crop modelling and microwave remote
       sensing, in India, Europe and the United States. Currently a research associate
-      at IISc, co-founder of Chakradhari Computational Technologies, and an
-      independent research consultant.
+      at IISc, co-founder of Chakradhari Computational Technologies, founder of
+      SOILMETRY, and an independent research consultant.
     </p>
     <div class="btn-row">
       <a class="btn btn--primary" href="{{ .Site.Params.cv | relURL }}">Download CV (PDF)</a>
@@ -56,6 +56,21 @@
         </li>
       {{- end }}
     </ul>
+
+    {{- with $r.recognition }}
+    <h2 class="pub-group__head">Recognition</h2>
+    <ul class="cv-facts">
+      {{- range . }}
+        <li>
+          <span class="cv-facts__year">{{ .year }}</span>
+          <div>
+            <b>{{ .title }}</b><br><span class="muted">{{ .detail }}</span>
+            {{- with .link }} <a href="{{ .url | relURL }}" target="_blank" rel="noopener">{{ .label }}</a>{{ end }}
+          </div>
+        </li>
+      {{- end }}
+    </ul>
+    {{- end }}
 
     <h2 class="pub-group__head">Service</h2>
     <ul class="cv-facts cv-facts--flush">

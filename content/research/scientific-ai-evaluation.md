@@ -44,5 +44,8 @@ for approximately twenty domain experts on a major scientific benchmark programm
 repeated-entity spatiotemporal sensing*, **Nordic Machine Intelligence** 6(1),
 39–54 (2026). doi:10.5617/nmi.13381
 
+**Recognition:** Mercor placed me in the top 9% of its experts for 2026, and the top
+6% in India ([letter, PDF](/files/mercor-letter-2026.pdf)).
+
 Work carried out under confidentiality for frontier-AI research programmes;
 specific benchmarks and clients are not described here.

@@ -39,6 +39,19 @@ current:
       Earth observation and scientific software, and seeing what computation can do
       with them.
 
+  - key: soilmetry
+    title: "Founder"
+    org: "SOILMETRY"
+    unit: "Stories and open data about soil"
+    url: "https://soilmetry.com/"
+    start: "2026-12"
+    end: ""
+    summary: >-
+      A website that retells soil research as short, plain-language stories, each
+      linked to the original paper, and points to open soil datasets. Its LinkedIn
+      group had more than 100 members by 29 December 2026, and I hope to grow it
+      into a discussion forum.
+
 past:
   - title: "Scientific AI Expert"
     org: "Mercor Intelligence"
@@ -118,6 +131,19 @@ trajectory:
       papers: "scientific-ai"
       spans:
         - { from: 2026, to: 2026, where: "Independent" }
+
+# Shown on the CV page under "Recognition". State only what the source says.
+# Mercor: the letter's own figures. Its confidentiality terms allow naming Mercor,
+# but not the AI lab, the project names or any task details.
+recognition:
+  - year: 2026
+    title: "Top 9% of experts, Mercor"
+    detail: "Top 6% in India. Scientific AI evaluation work."
+    link: { label: "Letter (PDF)", url: "files/mercor-letter-2026.pdf" }
+  - year: 2026
+    title: "Most Read list, in silico Plants"
+    detail: "The journal featured our review of agricultural digital twins among its most-read articles."
+    link: { label: "Paper", url: "https://doi.org/10.1093/insilicoplants/diag002" }
 
 # Professional contributions, from the CV.
 service:

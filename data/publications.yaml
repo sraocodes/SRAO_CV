@@ -78,6 +78,7 @@ journal_articles:
     theme: "remote-sensing"
 
   - key: isp-2026-digital-twins
+    note: "Featured in the journal's Most Read list"
     citations: 10
     group: "juelich"
     question: "When does a farm need a digital twin, and when is an ordinary model enough?"

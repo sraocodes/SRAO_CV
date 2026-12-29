@@ -76,6 +76,11 @@
   grid-template-columns: 1fr;
 
   @media (min-width: 46rem) { grid-template-columns: repeat(3, 1fr); gap: var(--s-7); }
+
+  // Four roles read better as two pairs than as three and a leftover.
+  &:has(> :nth-child(4):last-child) {
+    @media (min-width: 46rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 }
 
 // No cards here — hairline rules only, so three parallel commitments read as

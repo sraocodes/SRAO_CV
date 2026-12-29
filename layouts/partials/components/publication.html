@@ -39,6 +39,7 @@
         {{- with $p.journal }}<em>{{ . }}</em>{{ end }}
         {{- with $p.volume }}, {{ . }}{{ end }}{{ with $p.issue }}({{ . }}){{ end }}{{ with $p.pages }}, {{ . }}{{ end }}{{ if $p.journal }}.{{ end }}
       {{- end -}}
+      {{- with $p.note }} {{ . }}.{{ end }}
       {{- with $p.status }} <span class="pub__status">{{ . }}</span>{{ end }}
     </p>
 
