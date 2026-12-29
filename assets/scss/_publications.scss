@@ -18,6 +18,7 @@
 .mark--open { background: transparent; border-style: dotted; }
 
 // --- Good news -------------------------------------------------------------
+.news + .news { margin-top: calc(var(--s-3) - var(--s-7)); }
 .news {
   display: flex;
   flex-wrap: wrap;

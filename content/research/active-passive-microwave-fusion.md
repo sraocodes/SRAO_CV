@@ -18,10 +18,12 @@ summary: Fused Sentinel-1 SAR with SMAP-400m passive microwave to bridge the sys
 figure: images/satellite.png
 figure_alt: Satellite Earth observation feeding computational analysis
 approach: [satellite, learn]
-papers: [prep-smap-gap-reconstruction]
+papers: [vzj-2026-smap-400m-karnataka, prep-smap-gap-reconstruction]
 ---
 
 **Problem:** The VIIRS-downscaled 400 m SMAP product (SMAP-400m) returns valid retrievals on only about 11% of monsoon days over the Harave watershed, against 63% in the dry season — precisely when hydrology is most active. Cloud cover blocks the optical downscaling inputs; this is a loss of the downscaled product, not of the native L-band observations.
+
+**How good is the product itself?** A companion study led by Anjali P. Shaju, on which I am a co-author, checked SMAP-400m against field measurements in 19 Karnataka micro-watersheds during 2023 and 2024. Agreement was moderate overall (median R = 0.59), better in sandy soils and weaker in clay. Accepted in *Vadose Zone Journal*, December 2026.
 
 **Approach:** Calibrated a dry-season empirical transfer function between Sentinel-1 VV backscatter and SMAP-400m soil moisture, selected from four functional forms using the Bayesian Information Criterion and validated by leave-one-year-out cross-validation.
 

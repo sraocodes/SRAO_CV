@@ -8,7 +8,7 @@ themes:
     label: "Earth Observation & Hydrology"
     blurb: "Satellite radar turned into soil moisture you can use, then used to check whether bunds and trenches keep working, and whether one watershed's conservation plan can guide the next."
     figure: "remote-sensing"
-    recent: ["soisec-2026-sentinel1-watershed", "disoil-2026-bunding-rule-transfer"]
+    recent: ["vzj-2026-smap-400m-karnataka", "soisec-2026-sentinel1-watershed", "disoil-2026-bunding-rule-transfer"]
     steps:
       - { do: "Look from orbit", with: "Sentinel-1 radar, SMAP" }
       - { do: "Check on the ground", with: "Soil probes, rain gauges" }

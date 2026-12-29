@@ -45,8 +45,8 @@
 
 <div class="wrap" data-filterable data-viewswitch>
 
-  {{- range first 1 $accepted }}
-  <p class="news"><b>Just accepted</b> <a href="#{{ .key }}">{{ .question }}</a> <span><em>{{ .journal }}</em>{{ if eq (len .authors) 1 }}, sole author{{ end }}</span></p>
+  {{- range first 2 $accepted }}
+  <p class="news"><b>Just accepted</b> <a href="#{{ .key }}">{{ .question }}</a> <span><em>{{ .journal }}</em>{{ if eq (len .authors) 1 }}, sole author{{ end }}{{ with .lead }}, led by {{ . }}{{ end }}</span></p>
   {{- end }}
 
   <section class="record" aria-labelledby="record-head">
